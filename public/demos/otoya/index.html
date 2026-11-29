@@ -281,11 +281,52 @@ footer li{margin-bottom:9px}
   .barra-movil .btn{flex:1;padding-inline:12px}
   body{padding-bottom:78px}
 }
+
+/* =========================================================
+   ANCLAS OSCURAS — el navy real de sus publicaciones (#0A2832).
+   La página sigue clara; solo dos momentos pesan, para darle
+   gravedad sin que se lea como "sitio oscuro".
+   Contraste verificado: blanco 15.4:1 · texto suave 9.5:1 ·
+   aqua 7.8:1 · naranja de marca 5.5:1 sobre el navy.
+   ========================================================= */
+:root{
+  --navy:#0A2832;
+  --navy-2:#11404E;
+  --on-navy:#FFFFFF;
+  --on-navy-soft:#B6CFD8;
+}
+
+/* --- estudio destacado --- */
+.destacado{
+  background:linear-gradient(118deg,var(--navy) 0%,var(--navy-2) 100%);
+  border-color:transparent;
+  box-shadow:0 2px 6px rgba(10,40,50,.14), 0 30px 60px -30px rgba(10,40,50,.5);
+}
+.destacado::after{background:repeating-radial-gradient(circle, transparent 0 17px, rgba(72,204,192,.20) 17px 19px)}
+.destacado h3{color:var(--on-navy)}
+.destacado p{color:var(--on-navy-soft)}
+.destacado .eyebrow{color:var(--orange)}          /* así lo usan ellos sobre fondo oscuro */
+.destacado .eyebrow::before{background:var(--orange)}
+.destacado .tag{background:rgba(255,255,255,.14);color:var(--on-navy)}
+.destacado .tag.prep{background:rgba(231,126,60,.22);color:#F2A273}
+
+/* --- pie --- */
+footer{background:var(--navy);color:var(--on-navy-soft);border-top:none}
+footer h4{color:var(--on-navy)}
+footer a{color:var(--on-navy-soft);text-decoration:none}
+footer a:hover{color:#6FE0D4;text-decoration:none}
+.legal{border-top-color:rgba(255,255,255,.15);color:#8FAFBB}
+
+/* --- la barra de muestra acompaña al pie --- */
+.demobar{background:var(--navy);color:var(--on-navy-soft);border-bottom:none}
+.demobar b{color:#6FE0D4}
+.demobar a{color:var(--on-navy-soft);text-decoration:underline;text-underline-offset:2px}
+.demobar a:hover{color:#6FE0D4}
 </style>
 </head>
 <body>
 
-<div class="demobar">Sitio de <b>muestra</b> · contenido de ejemplo para Centro Médico Otoya</div>
+<div class="demobar">Versión <b>recomendada</b> · muestra para Centro Médico Otoya · <a href="claro/">ver la versión clara</a></div>
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
