@@ -5,248 +5,343 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Centro Médico Otoya — Ultrasonidos en San José</title>
-<meta name="description" content="Ultrasonidos diagnósticos en Barrio Otoya, San José. Cita por WhatsApp, resultados el mismo día.">
+<meta name="description" content="Ultrasonidos diagnósticos en Barrio Otoya, San José. Cita por WhatsApp, reporte el mismo día.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{
-  --ink:#0C2C3B;
-  --ink-soft:#4A6472;
-  --teal:#0C8484;
-  --teal-deep:#0A6E6E;
-  --aqua:#48CCC0;
-  --orange:#E77E3C;
-  --orange-deep:#CC6624;
-  --blush:#EEE0E0;
-  --paper:#FBF7F6;
-  --card:#FFFFFF;
-  --line:#E4D9D8;
-  --shadow:0 1px 2px rgba(12,44,59,.05), 0 8px 24px -12px rgba(12,44,59,.18);
+  /* --deep se queda OSCURO en los dos modos: es fondo, no texto */
+  --deep:#08232E; --deep-2:#0E3645; --on-deep:#FFFFFF; --on-deep-soft:#A6C3CE;
+  --ink:#0C2C3B; --ink-soft:#4C6775;
+  --teal:#0C8484; --teal-deep:#09696C; --aqua:#48CCC0;
+  --orange:#E77E3C; --orange-deep:#C9631F;
+  --blush:#F1E5E3; --paper:#FCF9F8; --card:#FFFFFF; --line:#E7DCDB;
+  --ring:rgba(12,132,132,.15);
+  --sh-s:0 1px 2px rgba(12,44,59,.05);
+  --sh-m:0 1px 2px rgba(12,44,59,.05), 0 10px 26px -14px rgba(12,44,59,.22);
+  --sh-l:0 2px 4px rgba(12,44,59,.05), 0 26px 54px -26px rgba(12,44,59,.34);
   --display:'Outfit','Avenir Next',-apple-system,BlinkMacSystemFont,sans-serif;
   --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ink:#EAF1F3; --ink-soft:#9DB2BC; --teal:#3FBDB4; --teal-deep:#2E9E97;
-    --aqua:#6FE0D4; --orange:#F09057; --orange-deep:#E77E3C;
-    --blush:#15323F; --paper:#0A2029; --card:#102E3A; --line:#1E4453;
-    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6);
+    --deep:#051920; --deep-2:#0B2C39; --on-deep:#FFFFFF; --on-deep-soft:#9FBCC7;
+    --ink:#E9F1F3; --ink-soft:#9CB4BE;
+    --teal:#3EBDB3; --teal-deep:#59D3C8; --aqua:#6FE0D4;
+    --orange:#F1915B; --orange-deep:#F7A574;
+    --blush:#10303C; --paper:#081F28; --card:#0E2C37; --line:#1C4453;
+    --ring:rgba(72,204,192,.16);
+    --sh-s:0 1px 2px rgba(0,0,0,.35);
+    --sh-m:0 1px 2px rgba(0,0,0,.35), 0 12px 30px -16px rgba(0,0,0,.7);
+    --sh-l:0 2px 6px rgba(0,0,0,.4), 0 30px 60px -28px rgba(0,0,0,.8);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --ink:#EAF1F3; --ink-soft:#9DB2BC; --teal:#3FBDB4; --teal-deep:#2E9E97;
-  --aqua:#6FE0D4; --orange:#F09057; --orange-deep:#E77E3C;
-  --blush:#15323F; --paper:#0A2029; --card:#102E3A; --line:#1E4453;
-  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6);
+  --deep:#051920; --deep-2:#0B2C39; --on-deep:#FFFFFF; --on-deep-soft:#9FBCC7;
+  --ink:#E9F1F3; --ink-soft:#9CB4BE;
+  --teal:#3EBDB3; --teal-deep:#59D3C8; --aqua:#6FE0D4;
+  --orange:#F1915B; --orange-deep:#F7A574;
+  --blush:#10303C; --paper:#081F28; --card:#0E2C37; --line:#1C4453;
+  --ring:rgba(72,204,192,.16);
+  --sh-s:0 1px 2px rgba(0,0,0,.35);
+  --sh-m:0 1px 2px rgba(0,0,0,.35), 0 12px 30px -16px rgba(0,0,0,.7);
+  --sh-l:0 2px 6px rgba(0,0,0,.4), 0 30px 60px -28px rgba(0,0,0,.8);
   color-scheme:dark;
 }
+
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
 a{color:var(--teal-deep)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a{color:var(--aqua)}}
-:root[data-theme="dark"] a{color:var(--aqua)}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.narrow{max-width:760px}
-h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em}
-h1{font-size:clamp(32px,5.6vw,54px);font-weight:700}
-h2{font-size:clamp(25px,3.6vw,36px);font-weight:700}
-h3{font-size:19px;font-weight:600;letter-spacing:-.005em}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.narrow{max-width:780px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(35px,6.4vw,62px);font-weight:700;letter-spacing:-.032em}
+h2{font-size:clamp(27px,4vw,42px);font-weight:700;letter-spacing:-.028em}
+h3{font-size:19.5px;font-weight:600;letter-spacing:-.012em}
 p{margin:0}
-.eyebrow{font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
-.lede{font-size:clamp(16.5px,2vw,19px);color:var(--ink-soft);max-width:60ch}
-section{padding-block:clamp(56px,8vw,96px)}
-.sec-head{max-width:62ch;margin-bottom:38px}
-.sec-head p{margin-top:14px;color:var(--ink-soft)}
+section{padding-block:clamp(60px,8.5vw,112px);scroll-margin-top:76px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--teal);border-radius:2px}
+.lede{font-size:clamp(16.5px,1.9vw,19.5px);color:var(--ink-soft);max-width:60ch;line-height:1.6}
+.sec-head{max-width:64ch;margin-bottom:44px}
+.sec-head p{margin-top:16px;color:var(--ink-soft)}
+
+/* reveal: solo se oculta si el JS corre, así nunca queda nada invisible */
+.anim .reveal{opacity:0;transform:translateY(20px);transition:opacity .75s cubic-bezier(.22,.8,.3,1),transform .75s cubic-bezier(.22,.8,.3,1)}
+.anim .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .anim .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important}
+}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--body);font-weight:600;font-size:15.5px;border:1.5px solid transparent;border-radius:999px;padding:13px 24px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s ease,background .2s ease,box-shadow .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--teal);color:#fff;box-shadow:0 8px 20px -10px rgba(12,132,132,.8)}
+.btn-wa:hover{background:var(--teal-deep);box-shadow:0 12px 26px -10px rgba(12,132,132,.85)}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 8px 20px -10px rgba(231,126,60,.9)}
+.btn-orange:hover{background:var(--orange-deep)}
+.btn-line{border-color:var(--line);color:var(--ink);background:var(--card)}
+.btn-line:hover{border-color:var(--teal);color:var(--teal)}
+.btn-ghost-deep{border-color:rgba(255,255,255,.28);color:var(--on-deep);background:transparent}
+.btn-ghost-deep:hover{border-color:var(--aqua);color:var(--aqua)}
+.btn-sm{padding:10px 18px;font-size:14.5px}
+.btn:focus-visible{outline:2.5px solid var(--orange);outline-offset:3px}
 
 /* ---------- barra de muestra ---------- */
-.demobar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:9px 16px;padding-top:calc(9px + env(safe-area-inset-top,0px))}
+.demobar{background:var(--deep);color:var(--on-deep);font-size:13px;text-align:center;padding:9px 18px;padding-top:calc(9px + env(safe-area-inset-top,0px));letter-spacing:.01em}
 .demobar b{color:var(--aqua);font-weight:600}
 
 /* ---------- cabecera ---------- */
-.hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.hdr-in{display:flex;align-items:center;gap:20px;padding-block:13px}
+.hdr{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid transparent;transition:border-color .3s ease,box-shadow .3s ease}
+.hdr.stuck{border-bottom-color:var(--line);box-shadow:var(--sh-s)}
+.hdr-in{display:flex;align-items:center;gap:18px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex:0 0 auto}
-.brand svg{flex:0 0 auto}
-.brand .wm{display:block;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:.11em;line-height:1;color:var(--ink)}
-.brand .sub{display:block;font-family:var(--display);font-weight:500;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal);margin-top:4px}
-nav{margin-left:auto;display:flex;gap:26px;align-items:center}
-nav a{font-size:14.5px;font-weight:500;color:var(--ink-soft);text-decoration:none}
+.brand .wm{display:block;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.1em;line-height:1;color:var(--ink)}
+.brand .sub{display:block;font-family:var(--display);font-weight:500;font-size:8.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);margin-top:4px}
+nav{margin-left:auto;display:flex;gap:28px;align-items:center}
+nav a{font-size:14.5px;font-weight:500;color:var(--ink-soft);text-decoration:none;position:relative;padding-block:4px}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--teal);transition:right .28s ease}
 nav a:hover{color:var(--teal)}
-@media (max-width:900px){nav{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--body);font-weight:600;font-size:15px;border:1.5px solid transparent;border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn-wa{background:var(--teal);color:#fff}
-.btn-wa:hover{background:var(--teal-deep)}
-.btn-orange{background:var(--orange);color:#fff}
-.btn-orange:hover{background:var(--orange-deep)}
-.btn-line{border-color:var(--line);color:var(--ink);background:transparent}
-.btn-line:hover{border-color:var(--teal);color:var(--teal)}
-.btn-sm{padding:9px 17px;font-size:14px}
-.btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+nav a:hover::after{right:0}
+.hdr .btn{flex:0 0 auto}
+.burger{display:none;margin-left:auto;background:transparent;border:1.5px solid var(--line);border-radius:10px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+@media (max-width:980px){
+  nav{display:none}
+  .burger{display:flex}
+  .hdr .btn{display:none}
+  nav.abierto{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--sh-m);padding:8px 0}
+  nav.abierto a{padding:14px max(20px,env(safe-area-inset-left,0px));font-size:16px;color:var(--ink);border-bottom:1px solid var(--line)}
+  nav.abierto a:last-child{border-bottom:none}
+  nav.abierto a::after{display:none}
+}
 
 /* ---------- hero ---------- */
-.hero{background:linear-gradient(170deg, var(--blush) 0%, var(--paper) 72%);padding-block:clamp(48px,7vw,86px) clamp(44px,6vw,74px)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center}
-@media (max-width:880px){.hero-grid{grid-template-columns:1fr;gap:36px}}
-.hero h1 .accent{color:var(--teal)}
-.hero .lede{margin-top:20px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-note{margin-top:18px;font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:0 0 auto}
-.hero-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
-.hero-card h3{margin-bottom:16px}
-.quick{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
-.quick li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
-.quick svg{flex:0 0 auto;margin-top:2px;color:var(--teal)}
-.quick b{display:block;font-weight:600}
-.quick span{color:var(--ink-soft);font-size:14px}
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 540px at 76% 8%, color-mix(in srgb,var(--aqua) 24%, transparent), transparent 62%),
+  radial-gradient(760px 480px at 6% 96%, color-mix(in srgb,var(--orange) 13%, transparent), transparent 60%),
+  linear-gradient(168deg, var(--blush) 0%, var(--paper) 64%);
+  padding-block:clamp(52px,7.5vw,104px) clamp(52px,7vw,96px)}
+.sonar{position:absolute;top:-16%;right:-12%;width:min(760px,96vw);aspect-ratio:1;pointer-events:none;opacity:.5}
+.sonar i{position:absolute;inset:0;border:1.5px solid var(--teal);border-radius:50%;opacity:0;animation:sonar 7s cubic-bezier(.2,.6,.3,1) infinite}
+.sonar i:nth-child(2){animation-delay:2.33s}
+.sonar i:nth-child(3){animation-delay:4.66s}
+@keyframes sonar{0%{transform:scale(.34);opacity:0}14%{opacity:.5}100%{transform:scale(1);opacity:0}}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(34px,5vw,70px);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:38px}}
+.hero h1 .accent{color:var(--teal);display:inline-block}
+.hero .lede{margin-top:22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:22px;font-size:14.5px;color:var(--ink-soft);display:flex;align-items:center;gap:9px}
+.pulso{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:0 0 auto;position:relative}
+.pulso::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--teal);opacity:0;animation:pulso 2.4s ease-out infinite}
+@keyframes pulso{0%{transform:scale(.5);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+
+.pasos{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--sh-l)}
+.pasos h3{margin-bottom:22px}
+.pasos ol{list-style:none;margin:0;padding:0;position:relative}
+.pasos ol::before{content:"";position:absolute;left:17px;top:16px;bottom:22px;width:1.5px;background:linear-gradient(var(--teal),color-mix(in srgb,var(--teal) 12%,transparent))}
+.pasos li{position:relative;padding-left:50px;padding-bottom:24px}
+.pasos li:last-child{padding-bottom:0}
+.pasos .n{position:absolute;left:0;top:-1px;width:35px;height:35px;border-radius:50%;background:var(--card);border:1.5px solid var(--teal);color:var(--teal);font-family:var(--display);font-weight:600;font-size:14.5px;display:flex;align-items:center;justify-content:center}
+.pasos b{display:block;font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:3px}
+.pasos span{color:var(--ink-soft);font-size:14.5px;line-height:1.55}
 
 /* ---------- franja de confianza ---------- */
-.trust{border-block:1px solid var(--line);background:var(--card)}
-.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-block:28px}
-@media (max-width:820px){.trust-in{grid-template-columns:repeat(2,1fr);gap:22px}}
-.trust-i b{display:block;font-family:var(--display);font-size:24px;font-weight:700;color:var(--teal);line-height:1.1}
-.trust-i span{font-size:13.5px;color:var(--ink-soft)}
+.trust{background:var(--card);border-block:1px solid var(--line)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);padding-block:30px}
+.trust-i{padding-inline:24px;border-left:1px solid var(--line)}
+.trust-i:first-child{border-left:none;padding-left:0}
+@media (max-width:860px){
+  .trust-in{grid-template-columns:1fr 1fr;gap:24px 0;padding-block:26px}
+  .trust-i{padding-inline:18px}
+  .trust-i:nth-child(odd){border-left:none;padding-left:0}
+}
+.trust-i b{display:block;font-family:var(--display);font-size:clamp(21px,2.6vw,27px);font-weight:700;color:var(--teal);line-height:1.08;letter-spacing:-.02em}
+.trust-i span{font-size:13.5px;color:var(--ink-soft);display:block;margin-top:3px}
 
-/* ---------- tarjetas de estudios ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);min-width:0}
-.card .ico{width:42px;height:42px;border-radius:11px;background:var(--blush);color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
-.card h3{margin-bottom:8px}
-.card p{font-size:14.5px;color:var(--ink-soft)}
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
-.tag{font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:var(--blush);color:var(--teal-deep)}
-.tag.prep{background:color-mix(in srgb, var(--orange) 16%, transparent);color:var(--orange-deep)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:var(--aqua)}:root:not([data-theme="light"]) .tag.prep{color:var(--orange)}}
-:root[data-theme="dark"] .tag{color:var(--aqua)}
-:root[data-theme="dark"] .tag.prep{color:var(--orange)}
+/* ---------- estudio destacado ---------- */
+.destacado{position:relative;overflow:hidden;background:linear-gradient(118deg,var(--deep) 0%,var(--deep-2) 100%);color:var(--on-deep);border-radius:24px;padding:clamp(30px,4.6vw,52px);margin-bottom:22px;box-shadow:var(--sh-l)}
+.destacado::after{content:"";position:absolute;right:-90px;top:50%;translate:0 -50%;width:380px;height:380px;border-radius:50%;
+  background:repeating-radial-gradient(circle, transparent 0 17px, rgba(72,204,192,.17) 17px 19px);pointer-events:none}
+@media (max-width:760px){.destacado::after{opacity:.4;right:-170px}}
+.destacado-in{position:relative;z-index:1;max-width:60ch}
+.destacado .eyebrow{color:var(--aqua)}
+.destacado .eyebrow::before{background:var(--aqua)}
+.destacado h3{font-size:clamp(23px,3.1vw,32px);margin-bottom:14px;letter-spacing:-.025em}
+.destacado p{color:var(--on-deep-soft);font-size:16.5px}
+.destacado .tags{margin-top:20px}
+.destacado .tag{background:rgba(255,255,255,.12);color:var(--on-deep)}
 
-/* ---------- preparación ---------- */
-.prep{background:var(--blush)}
-details.acc{background:var(--card);border:1px solid var(--line);border-radius:13px;margin-bottom:10px;overflow:hidden}
-details.acc summary{cursor:pointer;padding:17px 20px;font-family:var(--display);font-weight:600;font-size:16.5px;display:flex;align-items:center;gap:12px;list-style:none}
+/* ---------- tarjetas ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--sh-s);min-width:0;transition:transform .28s cubic-bezier(.22,.8,.3,1),box-shadow .28s ease,border-color .28s ease}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh-l);border-color:color-mix(in srgb,var(--teal) 42%,var(--line))}
+.card .ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:17px;color:#fff;
+  background:linear-gradient(140deg,var(--teal),color-mix(in srgb,var(--aqua) 70%,var(--teal)));box-shadow:0 6px 16px -8px rgba(12,132,132,.9)}
+.card h3{margin-bottom:9px}
+.card p{font-size:14.8px;color:var(--ink-soft);line-height:1.58}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.tag{font-size:11.5px;font-weight:600;letter-spacing:.015em;padding:5px 11px;border-radius:999px;background:var(--blush);color:var(--teal-deep)}
+.tag.prep{background:color-mix(in srgb,var(--orange) 15%,transparent);color:var(--orange-deep)}
+
+/* ---------- preparación / faq ---------- */
+.banda{background:var(--blush)}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:15px;margin-bottom:11px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
+details.acc[open]{border-color:color-mix(in srgb,var(--teal) 40%,var(--line));box-shadow:var(--sh-m)}
+details.acc summary{cursor:pointer;padding:18px 22px;font-family:var(--display);font-weight:600;font-size:17px;display:flex;align-items:center;gap:14px;list-style:none;letter-spacing:-.012em}
 details.acc summary::-webkit-details-marker{display:none}
-details.acc summary::after{content:"+";margin-left:auto;font-size:21px;font-weight:500;color:var(--teal);line-height:1}
-details.acc[open] summary::after{content:"\2212"}
-details.acc .body{padding:0 20px 19px 20px;font-size:15px;color:var(--ink-soft)}
+details.acc summary::after{content:"";margin-left:auto;flex:0 0 auto;width:11px;height:11px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);rotate:45deg;translate:0 -3px;transition:rotate .28s ease,translate .28s ease}
+details.acc[open] summary::after{rotate:-135deg;translate:0 2px}
+details.acc .body{padding:0 22px 20px 22px;font-size:15.2px;color:var(--ink-soft);line-height:1.62}
 details.acc .body strong{color:var(--ink)}
-details.acc .body ul{margin:10px 0 0;padding-left:20px}
-details.acc .body li{margin-bottom:5px}
+details.acc .body ul{margin:11px 0 0;padding-left:20px}
+details.acc .body li{margin-bottom:6px}
 
 /* ---------- doctora ---------- */
-.dra{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,4vw,52px);align-items:center}
-@media (max-width:800px){.dra{grid-template-columns:1fr}}
-.retrato{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(150deg,var(--blush),color-mix(in srgb,var(--aqua) 30%,var(--blush)));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
-.retrato span{font-size:13px;color:var(--ink-soft);font-weight:500}
-.cred{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-.cred li{display:flex;gap:11px;font-size:15px;align-items:flex-start}
+.dra{display:grid;grid-template-columns:330px 1fr;gap:clamp(30px,4.6vw,62px);align-items:center}
+@media (max-width:820px){.dra{grid-template-columns:1fr}}
+.retrato{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-l);
+  background:linear-gradient(155deg,var(--blush),color-mix(in srgb,var(--aqua) 34%,var(--blush)));
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:26px}
+.retrato::before{content:"";position:absolute;inset:-30% -30% auto auto;width:132%;aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle, transparent 0 19px, rgba(255,255,255,.4) 19px 21px)}
+.retrato span{position:relative;z-index:1;font-size:13.5px;color:var(--ink);font-weight:500;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(3px);padding:11px 15px;border-radius:11px;line-height:1.45}
+.cred{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.cred li{display:flex;gap:13px;font-size:15.3px;align-items:flex-start}
 .cred svg{flex:0 0 auto;margin-top:3px;color:var(--teal)}
 
-/* ---------- formulario ---------- */
-.cita{background:var(--ink);color:#fff}
-.cita h2,.cita .eyebrow{color:#fff}
+/* ---------- cita (fondo oscuro fijo) ---------- */
+.cita{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--deep) 0%,var(--deep-2) 100%);color:var(--on-deep)}
+.cita::before{content:"";position:absolute;left:-180px;bottom:-220px;width:620px;height:620px;border-radius:50%;
+  background:repeating-radial-gradient(circle, transparent 0 21px, rgba(72,204,192,.13) 21px 23px);pointer-events:none}
+.cita .wrap{position:relative;z-index:1}
+.cita h2{color:var(--on-deep)}
 .cita .eyebrow{color:var(--aqua)}
-.cita .sec-head p{color:#B9CCD4}
-.cita-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,52px);align-items:start}
-@media (max-width:860px){.cita-grid{grid-template-columns:1fr}}
-.form{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:24px}
-.f{margin-bottom:15px}
-.f label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#A9C2CC;margin-bottom:6px}
-.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 13px}
-.f textarea{min-height:82px;resize:vertical}
-.f select option{color:#0C2C3B}
-.f input::placeholder,.f textarea::placeholder{color:#89A5B1}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 3px rgba(72,204,192,.22)}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-@media (max-width:480px){.f2{grid-template-columns:1fr}}
+.cita .eyebrow::before{background:var(--aqua)}
+.cita .sec-head p{color:var(--on-deep-soft)}
+.cita-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:start}
+@media (max-width:880px){.cita-grid{grid-template-columns:1fr}}
+.form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:26px;backdrop-filter:blur(6px)}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--on-deep-soft);margin-bottom:7px}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--on-deep);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:13px 14px;transition:border-color .2s ease,box-shadow .2s ease}
+.f textarea{min-height:86px;resize:vertical}
+.f select option{color:#0C2C3B;background:#fff}
+.f input::placeholder,.f textarea::placeholder{color:#86A4B1}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 3px rgba(72,204,192,.24)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.f2{grid-template-columns:1fr}}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.formmsg{font-size:14px;margin-top:12px}
-.formmsg.err{color:#FFB3A7}
-.formmsg.ok{color:var(--aqua)}
-.cita-side li{margin-bottom:17px;list-style:none}
-.cita-side ul{padding:0;margin:0}
-.cita-side b{display:block;font-family:var(--display);font-size:16px;margin-bottom:3px}
-.cita-side span{color:#B9CCD4;font-size:14.5px}
-.listo{text-align:center;padding:34px 20px}
-.listo .tick{width:58px;height:58px;border-radius:50%;background:var(--aqua);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-.listo h3{font-size:22px;margin-bottom:9px}
-.listo p{color:#B9CCD4;max-width:38ch;margin:0 auto}
+.formmsg{font-size:14.2px;margin-top:13px;line-height:1.5}
+.formmsg.err{color:#FFB9AB}
+.cita-side ul{padding:0;margin:0 0 22px;list-style:none}
+.cita-side li{display:flex;gap:14px;margin-bottom:20px}
+.cita-side .chk{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:rgba(72,204,192,.17);display:flex;align-items:center;justify-content:center;color:var(--aqua)}
+.cita-side b{display:block;font-family:var(--display);font-size:16.2px;margin-bottom:3px;letter-spacing:-.012em}
+.cita-side span{color:var(--on-deep-soft);font-size:14.6px;line-height:1.55}
+.listo{text-align:center;padding:40px 22px}
+.listo .tick{width:62px;height:62px;border-radius:50%;background:var(--aqua);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.listo h3{font-size:23px;margin-bottom:10px;color:var(--on-deep)}
+.listo p{color:var(--on-deep-soft);max-width:40ch;margin:0 auto}
 
 /* ---------- ubicación ---------- */
-.ubi{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,48px);align-items:center}
-@media (max-width:800px){.ubi{grid-template-columns:1fr}}
-.mapa{aspect-ratio:4/3;border-radius:18px;border:1px solid var(--line);background:
-  repeating-linear-gradient(0deg, transparent 0 26px, color-mix(in srgb,var(--teal) 9%, transparent) 26px 27px),
-  repeating-linear-gradient(90deg, transparent 0 26px, color-mix(in srgb,var(--teal) 9%, transparent) 26px 27px),
-  var(--blush);
-  display:flex;align-items:center;justify-content:center;position:relative}
-.pin{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 17px;box-shadow:var(--shadow);text-align:center}
-.pin b{display:block;font-family:var(--display);font-size:15px}
+.ubi{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+@media (max-width:840px){.ubi{grid-template-columns:1fr}}
+.mapa{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-m);background:var(--blush);display:flex;align-items:center;justify-content:center}
+.mapa .calles{position:absolute;inset:0;opacity:.55;background:
+  linear-gradient(90deg,transparent 0 14%, var(--ring) 14% 15.4%, transparent 15.4%),
+  linear-gradient(90deg,transparent 0 56%, var(--ring) 56% 57.2%, transparent 57.2%),
+  linear-gradient(0deg,transparent 0 31%, var(--ring) 31% 32.3%, transparent 32.3%),
+  linear-gradient(0deg,transparent 0 72%, var(--ring) 72% 73.3%, transparent 73.3%),
+  repeating-linear-gradient(0deg, transparent 0 34px, color-mix(in srgb,var(--teal) 7%, transparent) 34px 35px),
+  repeating-linear-gradient(90deg, transparent 0 34px, color-mix(in srgb,var(--teal) 7%, transparent) 34px 35px)}
+.mapa .ondas{position:absolute;left:50%;top:50%;translate:-50% -50%;width:62%;aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle, transparent 0 15px, color-mix(in srgb,var(--teal) 16%, transparent) 15px 17px)}
+.pin{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 20px;box-shadow:var(--sh-l);text-align:center}
+.pin b{display:block;font-family:var(--display);font-size:15.5px;letter-spacing:-.012em}
 .pin span{font-size:13px;color:var(--ink-soft)}
-.horario{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
-.horario li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.horario span{color:var(--ink-soft)}
-
-/* ---------- pagos ---------- */
-.pagos{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}
+.horario{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+.horario li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.2px}
+.horario li span{color:var(--ink-soft)}
+.horario li.hoy{font-weight:600}
+.horario li.hoy span{color:var(--teal)}
+.pagos{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 17px;font-size:14.2px;font-weight:500}
 
 /* ---------- pie ---------- */
-footer{background:var(--ink);color:#B9CCD4;padding-block:48px 34px;font-size:14.5px}
-footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
-@media (max-width:760px){footer .cols{grid-template-columns:1fr;gap:26px}}
-footer h4{font-family:var(--display);color:#fff;font-size:15px;margin:0 0 12px;font-weight:600}
-footer a{color:#B9CCD4;text-decoration:none}
+footer{background:var(--deep);color:var(--on-deep-soft);padding-block:56px 36px;font-size:14.8px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:38px}
+@media (max-width:780px){footer .cols{grid-template-columns:1fr;gap:30px}}
+footer h4{font-family:var(--display);color:var(--on-deep);font-size:15.5px;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+footer a{color:var(--on-deep-soft);text-decoration:none}
 footer a:hover{color:var(--aqua)}
 footer ul{list-style:none;padding:0;margin:0}
-footer li{margin-bottom:8px}
-.legal{border-top:1px solid rgba(255,255,255,.13);margin-top:34px;padding-top:20px;font-size:12.5px;color:#7F9AA6}
+footer li{margin-bottom:9px}
+footer .brand .wm{color:var(--on-deep)}
+.legal{border-top:1px solid rgba(255,255,255,.14);margin-top:40px;padding-top:22px;font-size:12.6px;color:#7A98A5;line-height:1.6}
 
-/* ---------- whatsapp flotante ---------- */
-.wa-float{position:fixed;z-index:50;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.26)}
+/* ---------- acciones flotantes ---------- */
+.wa-float{position:fixed;z-index:55;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,.3);transition:transform .2s ease}
+.wa-float:hover{transform:scale(1.06)}
 .wa-float:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.barra-movil{display:none}
+@media (max-width:720px){
+  .wa-float{display:none}
+  .barra-movil{display:flex;gap:10px;position:fixed;z-index:55;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    padding:11px max(14px,env(safe-area-inset-left,0px));padding-bottom:calc(11px + env(safe-area-inset-bottom,0px))}
+  .barra-movil .btn{flex:1;padding-inline:12px}
+  body{padding-bottom:78px}
+}
 </style>
 </head>
 <body>
 
 <div class="demobar">Sitio de <b>muestra</b> · contenido de ejemplo para Centro Médico Otoya</div>
 
-<header class="hdr">
+<header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="#inicio">
-      <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <g stroke="#0C8484" stroke-width="3" stroke-linecap="round" fill="none">
-          <path d="M14.5 10.5a17 17 0 0 0 0 27" opacity=".95"/>
-          <path d="M33.5 10.5a17 17 0 0 1 0 27" opacity=".95"/>
-          <path d="M18.5 16a10.5 10.5 0 0 0 0 16" stroke="#2BA8A0"/>
-          <path d="M29.5 16a10.5 10.5 0 0 1 0 16" stroke="#2BA8A0"/>
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <g stroke-width="3" stroke-linecap="round" fill="none">
           <path d="M20 3.5a22 22 0 0 0-13 9" stroke="#48CCC0"/>
           <path d="M28 3.5a22 22 0 0 1 13 9" stroke="#48CCC0"/>
           <path d="M20 44.5a22 22 0 0 1-13-9" stroke="#48CCC0"/>
           <path d="M28 44.5a22 22 0 0 0 13-9" stroke="#48CCC0"/>
+          <path d="M14.5 10.5a17 17 0 0 0 0 27" stroke="#1C9A98"/>
+          <path d="M33.5 10.5a17 17 0 0 1 0 27" stroke="#1C9A98"/>
+          <path d="M18.5 16a10.5 10.5 0 0 0 0 16" stroke="#0C8484"/>
+          <path d="M29.5 16a10.5 10.5 0 0 1 0 16" stroke="#0C8484"/>
         </g>
-        <path d="M24 16.5v7" stroke="#0C8484" stroke-width="3" stroke-linecap="round"/>
-        <rect x="21" y="23" width="6" height="9" rx="3" fill="#0C8484"/>
+        <path d="M24 16v7.5" stroke="#0C8484" stroke-width="3" stroke-linecap="round"/>
+        <rect x="21" y="23" width="6" height="9.5" rx="3" fill="#0C8484"/>
       </svg>
       <span>
         <span class="wm">OTOYA</span>
         <span class="sub">Centro Médico</span>
       </span>
     </a>
-    <nav>
+
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <nav id="nav">
       <a href="#estudios">Estudios</a>
       <a href="#preparacion">Preparación</a>
       <a href="#doctora">La doctora</a>
       <a href="#ubicacion">Ubicación</a>
       <a href="#faq">Preguntas</a>
     </nav>
-    <a class="btn btn-wa btn-sm" href="https://wa.me/50684030777" target="_blank" rel="noopener" style="margin-left:auto">
+
+    <a class="btn btn-wa btn-sm" href="https://wa.me/50684030777" target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
       Agendar cita
     </a>
@@ -255,10 +350,10 @@ footer li{margin-bottom:8px}
 
 <main id="inicio">
 
-<!-- HERO -->
 <section class="hero">
+  <div class="sonar" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
-    <div>
+    <div class="reveal">
       <p class="eyebrow">Barrio Otoya · San José</p>
       <h1>Ultrasonidos con <span class="accent">lectura el mismo día</span></h1>
       <p class="lede">Estudios de diagnóstico por imagen realizados e interpretados por médico especialista. Sin filas, con cita, y el reporte en sus manos antes de salir.</p>
@@ -266,30 +361,32 @@ footer li{margin-bottom:8px}
         <a class="btn btn-wa" href="https://wa.me/50684030777" target="_blank" rel="noopener">Agendar por WhatsApp</a>
         <a class="btn btn-line" href="#estudios">Ver estudios</a>
       </div>
-      <p class="hero-note"><span class="dot"></span> Respondemos de lunes a sábado · 8403-0777</p>
+      <p class="hero-note"><span class="pulso"></span> Respondemos de lunes a sábado · 8403-0777</p>
     </div>
 
-    <aside class="hero-card">
+    <aside class="pasos reveal">
       <h3>Su cita en tres pasos</h3>
-      <ul class="quick">
+      <ol>
         <li>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
-          <span><b>1 · Escriba por WhatsApp</b><span>Nos dice qué estudio necesita y le damos espacio, normalmente para esta misma semana.</span></span>
+          <span class="n">1</span>
+          <b>Escriba por WhatsApp</b>
+          <span>Nos dice qué estudio necesita y le damos espacio, normalmente para esta misma semana.</span>
         </li>
         <li>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 7-7"/><path d="M21 12a9 9 0 1 1-5.5-8.3"/></svg>
-          <span><b>2 · Le enviamos la preparación</b><span>Si su estudio requiere ayuno o vejiga llena, se lo indicamos por escrito. Nada de sorpresas.</span></span>
+          <span class="n">2</span>
+          <b>Le enviamos la preparación</b>
+          <span>Si su estudio requiere ayuno o vejiga llena, se lo indicamos por escrito. Nada de sorpresas.</span>
         </li>
         <li>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h3"/></svg>
-          <span><b>3 · Sale con su reporte</b><span>Informe firmado e imágenes digitales el mismo día de la cita.</span></span>
+          <span class="n">3</span>
+          <b>Sale con su reporte</b>
+          <span>Informe firmado e imágenes digitales el mismo día de la cita.</span>
         </li>
-      </ul>
+      </ol>
     </aside>
   </div>
 </section>
 
-<!-- CONFIANZA -->
 <div class="trust">
   <div class="wrap trust-in">
     <div class="trust-i"><b>Mismo día</b><span>Entrega del reporte</span></div>
@@ -299,74 +396,75 @@ footer li{margin-bottom:8px}
   </div>
 </div>
 
-<!-- ESTUDIOS -->
 <section id="estudios">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Estudios</p>
       <h2>Qué podemos estudiar</h2>
-      <p>Todos los ultrasonidos los realiza directamente la médico, no un técnico. Eso significa que si aparece algo durante el estudio, se revisa en el momento.</p>
+      <p>Todos los ultrasonidos los realiza directamente la médico, no un técnico. Si aparece algo durante el estudio, se revisa en el momento.</p>
     </div>
 
+    <article class="destacado reveal">
+      <div class="destacado-in">
+        <p class="eyebrow">Nuestro estudio distintivo</p>
+        <h3>Valoración multiparamétrica del hígado</h3>
+        <p>Mide la grasa y la rigidez del hígado sin aguja, sin radiación y sin sedación — lo que antes solo se obtenía con una biopsia. Es el estudio clave para quien vive con hígado graso, síndrome metabólico o está en control de tratamiento.</p>
+        <div class="tags"><span class="tag">30–40 min</span><span class="tag">Requiere ayuno</span><span class="tag">Resultado el mismo día</span></div>
+      </div>
+    </article>
+
     <div class="grid">
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 7-3.7A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4.5 4.5 0 0 1 7-3.7A4.5 4.5 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
         <h3>Ultrasonido de mama</h3>
         <p>Valoración de nódulos, quistes y control de hallazgos previos. Complemento de la mamografía, especialmente en mama densa.</p>
         <div class="tags"><span class="tag">25–35 min</span><span class="tag">Sin preparación</span></div>
       </article>
 
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c0-4 3-7 8-7s8 3 8 7-3 7-8 7-8-3-8-7z"/><path d="M8 12h8M12 9v6"/></svg></div>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c0-4 3-7 8-7s8 3 8 7-3 7-8 7-8-3-8-7z"/><path d="M8 12h8M12 9v6"/></svg></div>
         <h3>Ultrasonido abdominal</h3>
         <p>Hígado, vesícula, vías biliares, páncreas, bazo y riñones. El estudio que más se pide para dolor abdominal y control de cálculos.</p>
         <div class="tags"><span class="tag">25–30 min</span><span class="tag prep">Requiere ayuno</span></div>
       </article>
 
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg></div>
-        <h3>Valoración multiparamétrica del hígado</h3>
-        <p>Mide grasa y rigidez hepática sin aguja ni radiación. Útil en hígado graso, control metabólico y seguimiento de tratamiento.</p>
-        <div class="tags"><span class="tag">30–40 min</span><span class="tag prep">Requiere ayuno</span></div>
-      </article>
-
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4c0 4 2 5 2 8s-2 4-2 8M18 4c0 4-2 5-2 8s2 4 2 8"/><path d="M8 12h8"/></svg></div>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4c0 4 2 5 2 8s-2 4-2 8M18 4c0 4-2 5-2 8s2 4 2 8"/><path d="M8 12h8"/></svg></div>
         <h3>Ultrasonido de tiroides</h3>
         <p>Nódulos, bocio y control tras resultados de laboratorio alterados. Se mide y clasifica cada hallazgo para poder compararlo después.</p>
         <div class="tags"><span class="tag">20–25 min</span><span class="tag">Sin preparación</span></div>
       </article>
 
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21a9 9 0 1 0-9-9c0 2 .6 3.4 1.5 4.5L3 21l4.5-1.5A8.9 8.9 0 0 0 12 21z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21a9 9 0 1 0-9-9c0 2 .6 3.4 1.5 4.5L3 21l4.5-1.5A8.9 8.9 0 0 0 12 21z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
         <h3>Ultrasonido obstétrico</h3>
         <p>Control del embarazo por trimestre: vitalidad, crecimiento, placenta y líquido amniótico. Se entregan imágenes para llevar a casa.</p>
         <div class="tags"><span class="tag">30–40 min</span><span class="tag prep">Según trimestre</span></div>
       </article>
 
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 6 5.5 6 9a6 6 0 0 1-12 0c0-3.5 3-6 6-9z"/></svg></div>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 6 5.5 6 9a6 6 0 0 1-12 0c0-3.5 3-6 6-9z"/></svg></div>
         <h3>Pélvico y transvaginal</h3>
         <p>Útero, ovarios y endometrio. Valoración de miomas, quistes, sangrados irregulares y control ginecológico de rutina.</p>
         <div class="tags"><span class="tag">25–30 min</span><span class="tag prep">Requiere preparación</span></div>
       </article>
 
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l-1 7a5 5 0 0 1-6 0z"/><path d="M12 11v9M9 20h6"/></svg></div>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l-1 7a5 5 0 0 1-6 0z"/><path d="M12 11v9M9 20h6"/></svg></div>
         <h3>Próstata y vías urinarias</h3>
         <p>Próstata, vejiga y riñones, con medición de residuo posmiccional. Control recomendado desde los 45 años.</p>
         <div class="tags"><span class="tag">25–30 min</span><span class="tag prep">Vejiga llena</span></div>
       </article>
 
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 13L16 12h5"/></svg></div>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 13L16 12h5"/></svg></div>
         <h3>Doppler vascular</h3>
         <p>Flujo de arterias y venas en piernas y cuello. Se usa ante sospecha de trombosis, várices o insuficiencia venosa.</p>
         <div class="tags"><span class="tag">35–45 min</span><span class="tag">Sin preparación</span></div>
       </article>
 
-      <article class="card">
-        <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></div>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></div>
         <h3>Partes blandas y articulaciones</h3>
         <p>Hombro, rodilla, tendones, ganglios y lesiones bajo la piel. Útil para golpes, bultos y dolor que no cede.</p>
         <div class="tags"><span class="tag">20–30 min</span><span class="tag">Sin preparación</span></div>
@@ -375,93 +473,93 @@ footer li{margin-bottom:8px}
   </div>
 </section>
 
-<!-- PREPARACION -->
-<section id="preparacion" class="prep">
+<section id="preparacion" class="banda">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Antes de venir</p>
       <h2>Cómo prepararse</h2>
-      <p>La mayoría de los estudios que se repiten es porque el paciente llegó sin preparación. Acá está todo por escrito — y se lo volvemos a enviar por WhatsApp al confirmar su cita.</p>
+      <p>La mayoría de los estudios que hay que repetir es porque el paciente llegó sin preparación. Acá está todo por escrito — y se lo reenviamos por WhatsApp al confirmar su cita.</p>
     </div>
 
-    <details class="acc" open>
-      <summary>Ultrasonido abdominal e hígado</summary>
-      <div class="body">
-        <strong>Ayuno de 8 horas.</strong> Es la preparación más importante: con comida en el estómago, la vesícula se contrae y deja de verse.
-        <ul>
-          <li>Puede tomar agua y sus medicamentos de siempre.</li>
-          <li>Evite gaseosas, goma de mascar y fumar antes del estudio: generan gas.</li>
-          <li>Si es diabético o va con un niño, avísenos y le damos la primera cita de la mañana.</li>
-        </ul>
-      </div>
-    </details>
+    <div class="reveal">
+      <details class="acc" open>
+        <summary>Ultrasonido abdominal e hígado</summary>
+        <div class="body">
+          <strong>Ayuno de 8 horas.</strong> Es la preparación más importante: con comida en el estómago la vesícula se contrae y deja de verse.
+          <ul>
+            <li>Puede tomar agua y sus medicamentos de siempre.</li>
+            <li>Evite gaseosas, goma de mascar y fumar antes del estudio: generan gas.</li>
+            <li>Si es diabético o viene con un niño, avísenos y le damos la primera cita de la mañana.</li>
+          </ul>
+        </div>
+      </details>
 
-    <details class="acc">
-      <summary>Pélvico abdominal y vías urinarias</summary>
-      <div class="body">
-        <strong>Vejiga llena.</strong> Tome 1 litro de agua una hora antes y no orine hasta terminar el estudio.
-        <ul>
-          <li>No necesita ayuno.</li>
-          <li>Si le resulta muy incómodo esperar, llegue 15 minutos antes y tome el agua aquí.</li>
-        </ul>
-      </div>
-    </details>
+      <details class="acc">
+        <summary>Pélvico abdominal y vías urinarias</summary>
+        <div class="body">
+          <strong>Vejiga llena.</strong> Tome 1 litro de agua una hora antes y no orine hasta terminar el estudio.
+          <ul>
+            <li>No necesita ayuno.</li>
+            <li>Si le resulta muy incómodo esperar, llegue 15 minutos antes y tome el agua aquí.</li>
+          </ul>
+        </div>
+      </details>
 
-    <details class="acc">
-      <summary>Transvaginal</summary>
-      <div class="body">
-        <strong>Vejiga vacía.</strong> Orine justo antes de pasar.
-        <ul>
-          <li>No se realiza durante la menstruación, salvo indicación médica expresa.</li>
-          <li>Puede venir acompañada si lo prefiere.</li>
-        </ul>
-      </div>
-    </details>
+      <details class="acc">
+        <summary>Transvaginal</summary>
+        <div class="body">
+          <strong>Vejiga vacía.</strong> Orine justo antes de pasar.
+          <ul>
+            <li>No se realiza durante la menstruación, salvo indicación médica expresa.</li>
+            <li>Puede venir acompañada si lo prefiere.</li>
+          </ul>
+        </div>
+      </details>
 
-    <details class="acc">
-      <summary>Mama, tiroides, partes blandas y Doppler</summary>
-      <div class="body">
-        <strong>Sin preparación.</strong> Puede comer normal y venir directo.
-        <ul>
-          <li>Para mama: traiga estudios anteriores si los tiene, aunque sean de otro centro. Comparar es lo que da valor al control.</li>
-          <li>Use ropa cómoda y de dos piezas.</li>
-        </ul>
-      </div>
-    </details>
+      <details class="acc">
+        <summary>Mama, tiroides, partes blandas y Doppler</summary>
+        <div class="body">
+          <strong>Sin preparación.</strong> Puede comer normal y venir directo.
+          <ul>
+            <li>Para mama: traiga estudios anteriores si los tiene, aunque sean de otro centro. Comparar es lo que le da valor al control.</li>
+            <li>Use ropa cómoda y de dos piezas.</li>
+          </ul>
+        </div>
+      </details>
 
-    <details class="acc">
-      <summary>Obstétrico</summary>
-      <div class="body">
-        <strong>Depende del trimestre.</strong> En el primer trimestre suele pedirse vejiga parcialmente llena; después del cuarto mes, no se requiere preparación.
-        <ul>
-          <li>Al agendar le confirmamos exactamente qué necesita según sus semanas.</li>
-          <li>Traiga su carné de control prenatal.</li>
-        </ul>
-      </div>
-    </details>
+      <details class="acc">
+        <summary>Obstétrico</summary>
+        <div class="body">
+          <strong>Depende del trimestre.</strong> En el primer trimestre suele pedirse vejiga parcialmente llena; después del cuarto mes no se requiere preparación.
+          <ul>
+            <li>Al agendar le confirmamos exactamente qué necesita según sus semanas.</li>
+            <li>Traiga su carné de control prenatal.</li>
+          </ul>
+        </div>
+      </details>
 
-    <details class="acc">
-      <summary>Qué traer el día de la cita</summary>
-      <div class="body">
-        <ul style="margin-top:0">
-          <li>Cédula o documento de identidad.</li>
-          <li>Orden médica, si la tiene. <strong>No es obligatoria</strong> para la mayoría de los estudios.</li>
-          <li>Estudios anteriores relacionados, en papel o en el celular.</li>
-          <li>Lista de medicamentos que toma.</li>
-        </ul>
-      </div>
-    </details>
+      <details class="acc">
+        <summary>Qué traer el día de la cita</summary>
+        <div class="body">
+          <ul style="margin-top:0">
+            <li>Cédula o documento de identidad.</li>
+            <li>Orden médica, si la tiene. <strong>No es obligatoria</strong> para la mayoría de los estudios.</li>
+            <li>Estudios anteriores relacionados, en papel o en el celular.</li>
+            <li>Lista de medicamentos que toma.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
-<!-- DOCTORA -->
 <section id="doctora">
   <div class="wrap dra">
-    <div class="retrato"><span>Fotografía de la doctora<br>(pendiente de entregar)</span></div>
-    <div>
+    <div class="retrato reveal"><span>Fotografía de la doctora<br>(pendiente de entregar)</span></div>
+    <div class="reveal">
       <p class="eyebrow">Quién la atiende</p>
       <h2>Dra. Cinthya Pichardo</h2>
-      <p class="lede" style="margin-top:16px">Es la misma médico quien realiza el ultrasonido y quien lo interpreta. No hay intermediarios entre la imagen y el diagnóstico, y usted puede preguntar durante el estudio.</p>
+      <p class="lede" style="margin-top:18px">Es la misma médico quien realiza el ultrasonido y quien lo interpreta. No hay intermediarios entre la imagen y el diagnóstico, y usted puede preguntar durante el estudio.</p>
       <ul class="cred">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg> Incorporada al Colegio de Médicos y Cirujanos de Costa Rica</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg> Formación en ultrasonido diagnóstico</li>
@@ -472,17 +570,16 @@ footer li{margin-bottom:8px}
   </div>
 </section>
 
-<!-- CITA -->
 <section id="cita" class="cita">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Agendar</p>
       <h2>Pida su cita</h2>
       <p>Déjenos sus datos y le escribimos por WhatsApp para confirmar día y hora. Si prefiere hablar de una vez, escriba directo al 8403-0777.</p>
     </div>
 
     <div class="cita-grid">
-      <div id="form-zona">
+      <div id="form-zona" class="reveal">
         <form class="form" id="form-cita" novalidate>
           <div class="f2">
             <div class="f"><label for="n">Nombre completo</label><input id="n" type="text" autocomplete="name" placeholder="Nombre y apellidos"></div>
@@ -526,32 +623,35 @@ footer li{margin-bottom:8px}
           <div class="trampa" aria-hidden="true"><label for="tr">No llenar</label><input id="tr" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn btn-orange" id="enviar" type="submit" style="width:100%">Solicitar cita</button>
           <p class="formmsg" id="msg" hidden></p>
-          <p style="font-size:12.5px;color:#89A5B1;margin-top:13px">Sus datos se usan únicamente para contactarle y coordinar la cita.</p>
+          <p style="font-size:12.6px;color:var(--on-deep-soft);margin-top:14px">Sus datos se usan únicamente para contactarle y coordinar la cita.</p>
         </form>
       </div>
 
-      <div class="cita-side">
+      <div class="cita-side reveal">
         <ul>
-          <li><b>Le respondemos el mismo día</b><span>De lunes a sábado, dentro del horario de atención.</span></li>
-          <li><b>No necesita orden médica</b><span>Para la mayoría de los estudios puede agendar directamente.</span></li>
-          <li><b>Le confirmamos la preparación</b><span>Antes de la cita le enviamos por escrito si necesita ayuno o vejiga llena.</span></li>
-          <li><b>Si necesita cambiarla</b><span>Avísenos con 4 horas de anticipación y reprogramamos sin costo.</span></li>
+          <li><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></span><span><b>Le respondemos el mismo día</b><span>De lunes a sábado, dentro del horario de atención.</span></span></li>
+          <li><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></span><span><b>No necesita orden médica</b><span>Para la mayoría de los estudios puede agendar directamente.</span></span></li>
+          <li><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></span><span><b>Le confirmamos la preparación</b><span>Antes de la cita le enviamos por escrito si necesita ayuno o vejiga llena.</span></span></li>
+          <li><span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></span><span><b>Si necesita cambiarla</b><span>Avísenos con 4 horas de anticipación y reprogramamos sin costo.</span></span></li>
         </ul>
-        <a class="btn btn-wa" href="https://wa.me/50684030777" target="_blank" rel="noopener" style="margin-top:6px">Prefiero escribir por WhatsApp</a>
+        <a class="btn btn-ghost-deep" href="https://wa.me/50684030777" target="_blank" rel="noopener">Prefiero escribir por WhatsApp</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- UBICACION -->
 <section id="ubicacion">
   <div class="wrap ubi">
-    <div class="mapa"><div class="pin"><b>Centro Médico Otoya</b><span>Barrio Otoya, San José</span></div></div>
-    <div>
+    <div class="mapa reveal">
+      <div class="calles" aria-hidden="true"></div>
+      <div class="ondas" aria-hidden="true"></div>
+      <div class="pin"><b>Centro Médico Otoya</b><span>Barrio Otoya, San José</span></div>
+    </div>
+    <div class="reveal">
       <p class="eyebrow">Cómo llegar</p>
       <h2>Barrio Otoya, San José</h2>
-      <p class="lede" style="margin-top:14px">A pocos minutos del centro, en una zona tranquila y con parqueo cercano. Le enviamos la ubicación exacta por WhatsApp al confirmar su cita.</p>
-      <div class="hero-cta" style="margin-top:22px">
+      <p class="lede" style="margin-top:16px">A pocos minutos del centro, en una zona tranquila y con parqueo cercano. Le enviamos la ubicación exacta por WhatsApp al confirmar su cita.</p>
+      <div class="hero-cta" style="margin-top:24px">
         <a class="btn btn-line btn-sm" href="https://waze.com/ul?q=Barrio%20Otoya%20San%20Jose" target="_blank" rel="noopener">Abrir en Waze</a>
         <a class="btn btn-line btn-sm" href="https://www.google.com/maps/search/Barrio+Otoya+San+Jos%C3%A9+Costa+Rica" target="_blank" rel="noopener">Abrir en Google Maps</a>
       </div>
@@ -560,7 +660,7 @@ footer li{margin-bottom:8px}
         <li>Sábado <span>8:00 a.m. – 12:00 m.d.</span></li>
         <li>Domingo y feriados <span>Cerrado</span></li>
       </ul>
-      <p style="margin-top:22px;font-weight:600">Formas de pago</p>
+      <p style="margin-top:26px;font-weight:600">Formas de pago</p>
       <div class="pagos">
         <span class="chip">SINPE Móvil</span>
         <span class="chip">Tarjeta</span>
@@ -571,19 +671,20 @@ footer li{margin-bottom:8px}
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq" class="prep">
+<section id="faq" class="banda">
   <div class="wrap narrow">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <p class="eyebrow">Preguntas</p>
       <h2>Lo que más nos preguntan</h2>
     </div>
-    <details class="acc"><summary>¿Necesito orden médica?</summary><div class="body">Para la mayoría de los ultrasonidos no. Puede agendar directamente. Si su seguro o su médico tratante la pide, tráigala; si no tiene, igual la atendemos y le entregamos el reporte para que lo lleve a su consulta.</div></details>
-    <details class="acc"><summary>¿Cuándo me entregan el resultado?</summary><div class="body">El mismo día de la cita. El informe sale firmado por la médico que realizó el estudio, junto con las imágenes. Si lo necesita digital, se lo enviamos por correo o WhatsApp.</div></details>
-    <details class="acc"><summary>¿Cuánto cuesta?</summary><div class="body">El precio depende del estudio. Escríbanos al 8403-0777 con el nombre del estudio que necesita y le damos el monto exacto antes de agendar, sin compromiso.</div></details>
-    <details class="acc"><summary>¿El ultrasonido duele o tiene radiación?</summary><div class="body">No. El ultrasonido usa ondas de sonido, no radiación, y es seguro incluso en el embarazo. Solo se aplica un gel que puede sentirse frío. En algunos estudios se presiona un poco la zona para ver mejor.</div></details>
-    <details class="acc"><summary>¿Puedo ir acompañada?</summary><div class="body">Sí. Puede entrar con usted una persona adulta. En los estudios obstétricos es bienvenido que venga la pareja o un familiar.</div></details>
-    <details class="acc"><summary>¿Atienden niños?</summary><div class="body">Sí. Para estudios que requieren ayuno damos las primeras citas de la mañana para que la espera sea más corta.</div></details>
+    <div class="reveal">
+      <details class="acc"><summary>¿Necesito orden médica?</summary><div class="body">Para la mayoría de los ultrasonidos no. Puede agendar directamente. Si su seguro o su médico tratante la pide, tráigala; si no tiene, igual la atendemos y le entregamos el reporte para que lo lleve a su consulta.</div></details>
+      <details class="acc"><summary>¿Cuándo me entregan el resultado?</summary><div class="body">El mismo día de la cita. El informe sale firmado por la médico que realizó el estudio, junto con las imágenes. Si lo necesita digital, se lo enviamos por correo o WhatsApp.</div></details>
+      <details class="acc"><summary>¿Cuánto cuesta?</summary><div class="body">El precio depende del estudio. Escríbanos al 8403-0777 con el nombre del estudio que necesita y le damos el monto exacto antes de agendar, sin compromiso.</div></details>
+      <details class="acc"><summary>¿El ultrasonido duele o tiene radiación?</summary><div class="body">No. El ultrasonido usa ondas de sonido, no radiación, y es seguro incluso en el embarazo. Solo se aplica un gel que puede sentirse frío. En algunos estudios se presiona un poco la zona para ver mejor.</div></details>
+      <details class="acc"><summary>¿Puedo ir acompañada?</summary><div class="body">Sí. Puede entrar con usted una persona adulta. En los estudios obstétricos es bienvenido que venga la pareja o un familiar.</div></details>
+      <details class="acc"><summary>¿Atienden niños?</summary><div class="body">Sí. Para estudios que requieren ayuno damos las primeras citas de la mañana para que la espera sea más corta.</div></details>
+    </div>
   </div>
 </section>
 
@@ -594,8 +695,8 @@ footer li{margin-bottom:8px}
     <div class="cols">
       <div>
         <h4>Centro Médico Otoya</h4>
-        <p style="max-width:34ch">Ultrasonidos diagnósticos y medicina general en Barrio Otoya, San José, Costa Rica.</p>
-        <p style="margin-top:14px"><a href="https://www.instagram.com/centro_medico_otoya" target="_blank" rel="noopener">Instagram @centro_medico_otoya</a></p>
+        <p style="max-width:36ch">Ultrasonidos diagnósticos y medicina general en Barrio Otoya, San José, Costa Rica.</p>
+        <p style="margin-top:16px"><a href="https://www.instagram.com/centro_medico_otoya" target="_blank" rel="noopener">Instagram @centro_medico_otoya</a></p>
       </div>
       <div>
         <h4>Contacto</h4>
@@ -618,15 +719,58 @@ footer li{margin-bottom:8px}
 </footer>
 
 <a class="wa-float" href="https://wa.me/50684030777" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg width="29" height="29" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
 </a>
+
+<div class="barra-movil">
+  <a class="btn btn-line btn-sm" href="#cita">Pedir cita</a>
+  <a class="btn btn-wa btn-sm" href="https://wa.me/50684030777" target="_blank" rel="noopener">WhatsApp</a>
+</div>
 
 <script>
 (function(){
-  var f = document.getElementById('form-cita');
-  var msg = document.getElementById('msg');
-  var btn = document.getElementById('enviar');
-  function v(id){ return (document.getElementById(id).value || '').trim(); }
+  var d = document;
+
+  /* aparición al hacer scroll — solo si hay soporte, si no todo queda visible */
+  if ('IntersectionObserver' in window) {
+    d.documentElement.classList.add('anim');
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    d.querySelectorAll('.reveal').forEach(function(el, i){
+      el.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
+      obs.observe(el);
+    });
+  }
+
+  /* sombra en la cabecera al bajar */
+  var hdr = d.getElementById('hdr');
+  var marcar = function(){ hdr.classList.toggle('stuck', window.scrollY > 8); };
+  marcar();
+  window.addEventListener('scroll', marcar, { passive: true });
+
+  /* menú en móvil */
+  var burger = d.getElementById('burger');
+  var nav = d.getElementById('nav');
+  burger.addEventListener('click', function(){
+    var abierto = nav.classList.toggle('abierto');
+    burger.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    burger.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  });
+  nav.addEventListener('click', function(ev){
+    if (ev.target.tagName === 'A'){
+      nav.classList.remove('abierto');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* formulario de cita */
+  var f = d.getElementById('form-cita');
+  var msg = d.getElementById('msg');
+  var btn = d.getElementById('enviar');
+  function v(id){ return (d.getElementById(id).value || '').trim(); }
 
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
@@ -636,6 +780,7 @@ footer li{margin-bottom:8px}
       msg.textContent = 'Necesitamos su nombre y un teléfono para poder confirmarle la cita.';
       msg.className = 'formmsg err';
       msg.hidden = false;
+      d.getElementById(v('n') ? 't' : 'n').focus();
       return;
     }
 
@@ -662,9 +807,9 @@ footer li{margin-bottom:8px}
     .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
     .then(function(res){
       if (!res.ok || !res.j.ok) throw new Error('fallo');
-      document.getElementById('form-zona').innerHTML =
+      d.getElementById('form-zona').innerHTML =
         '<div class="form listo">' +
-        '<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0C2C3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></div>' +
+        '<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#08232E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></div>' +
         '<h3>Solicitud recibida</h3>' +
         '<p>Le escribimos por WhatsApp para confirmarle día y hora, y le enviamos la preparación de su estudio.</p>' +
         '</div>';
