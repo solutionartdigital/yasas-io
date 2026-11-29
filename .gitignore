@@ -31,3 +31,9 @@ Thumbs.db
 
 # Vite
 *.local
+
+# Sistema de formularios de la agencia — ajustes privados y respuestas de clientes.
+# Este repositorio es PUBLICO: nada de esto puede entrar.
+public/brief/privado.php
+public/brief/datos/respuestas.php
+public/brief/datos/avisos-fallidos.php

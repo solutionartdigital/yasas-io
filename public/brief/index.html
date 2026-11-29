@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Yaroseg — Servicios a domicilio (Costa Rica)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F6F6F3; --card:#FFFFFF; --ink:#16201B; --muted:#5E6B64; --line:#DCDFD9;
+  --green:#149A3F; --green-deep:#0C7730; --green-soft:#E8F5EC; --red:#C8102E; --red-soft:#FDECEF;
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#11150F; --card:#1A201B; --ink:#EAEFE9; --muted:#9AA79F; --line:#2C3530;
+    --green:#3FBE63; --green-deep:#2FA651; --green-soft:#17301F; --red:#F0657A; --red-soft:#331A1F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11150F; --card:#1A201B; --ink:#EAEFE9; --muted:#9AA79F; --line:#2C3530;
+  --green:#3FBE63; --green-deep:#2FA651; --green-soft:#17301F; --red:#F0657A; --red-soft:#331A1F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:660px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 150px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(25px,6vw,33px);line-height:1.12;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:15px;margin-top:10px}
+.sub b{color:var(--ink);font-weight:600}
+.block{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:22px;overflow:hidden}
+.block-h{display:flex;gap:12px;align-items:baseline;padding:16px 16px 4px}
+.num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--green);flex:0 0 auto;padding-top:2px}
+.block-h h2{font-family:var(--display);font-weight:600;font-size:18px;margin:0;line-height:1.25}
+.block-note{padding:0 16px 12px 40px;color:var(--muted);font-size:13.5px}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-top:1px solid var(--line);cursor:pointer}
+.row input[type=checkbox],.row input[type=radio]{appearance:none;-webkit-appearance:none;margin:1px 0 0;flex:0 0 auto;width:22px;height:22px;border:2px solid var(--line);background:var(--card);cursor:pointer}
+.row input[type=checkbox]{border-radius:6px}
+.row input[type=radio]{border-radius:50%}
+.row input:checked{background:var(--green);border-color:var(--green)}
+.row input[type=checkbox]:checked{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 12.5l5 5 10-10'/></svg>");background-size:15px;background-repeat:no-repeat;background-position:center}
+.row input[type=radio]:checked{box-shadow:inset 0 0 0 4px var(--card)}
+.row input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.row .lbl{flex:1;min-width:0;font-size:15.5px}
+.row .lbl small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.chip{flex:0 0 auto;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--green-deep);background:var(--green-soft);border-radius:4px;padding:3px 6px;margin-top:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip{color:var(--green)}}
+:root[data-theme="dark"] .chip{color:var(--green)}
+.field{padding:13px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.field label{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field label .must{color:var(--red);font-style:normal}
+.field input[type=text],.field input[type=tel],.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 12px}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.field.falta input{border-color:var(--red);background:var(--red-soft)}
+.field .aviso{font-size:12.5px;color:var(--red)}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.preview{margin-top:24px;border:1px dashed var(--line);border-radius:12px;background:var(--card)}
+.preview h3{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0;padding:14px 16px 0}
+.preview pre{margin:10px 0 0;padding:0 16px 16px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--ink)}
+.bar{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.bar-in{max-width:660px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);flex:1;min-width:110px}
+.btn{font:inherit;font-weight:600;font-size:15px;border-radius:9px;padding:14px 18px;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-send{background:var(--green);color:#fff;flex:1 1 200px}
+.btn-send:hover{background:var(--green-deep)}
+.btn-send[disabled]{opacity:.6;cursor:default}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+.btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.barmsg{flex:1 1 100%;font-size:13px;color:var(--red);margin:0}
+.ok{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 20px;text-align:center;margin-top:40px}
+.ok .tick{width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.ok h2{font-family:var(--display);font-size:23px;margin:0 0 8px}
+.ok p{color:var(--muted);margin:0 auto;max-width:42ch}
+.ok .acciones{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<main id="formulario">
+  <h1>Servicios a domicilio — Costa Rica</h1>
+  <p class="sub">Ronny, marcá lo que sí van a ofrecer y llená los datos de abajo. <b>Ya dejé marcado lo que mencionaste en tu audio</b> — solo confirmá o desmarcá. Al final tocás el botón verde y me llega directo.</p>
+
+  <section class="block">
+    <div class="block-h"><span class="num">01</span><h2>Mecánica a domicilio</h2></div>
+    <p class="block-note">¿Cuáles de estos hace?</p>
+    <div class="rows" id="g-mec">
+      <label class="row"><input type="checkbox" checked value="Cambio de aceite"><span class="lbl">Cambio de aceite</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Cambio de filtros"><span class="lbl">Cambio de filtros</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Reparación de llantas"><span class="lbl">Reparación de llantas</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Revisión y mantenimiento preventivo"><span class="lbl">Revisión y mantenimiento preventivo</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Diagnóstico y escaneo del vehículo"><span class="lbl">Diagnóstico y escaneo del vehículo</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Llevar el carro a DEKRA (revisión técnica)"><span class="lbl">Llevar el carro a DEKRA<small>La revisión técnica</small></span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" value="Cambio de batería"><span class="lbl">Cambio de batería</span></label>
+      <label class="row"><input type="checkbox" value="Frenos"><span class="lbl">Frenos</span></label>
+      <label class="row"><input type="checkbox" value="Lavado del vehículo"><span class="lbl">Lavado del vehículo</span></label>
+    </div>
+    <div class="field"><label for="mec-otro">Otros de mecánica</label><input type="text" id="mec-otro" placeholder="Escribilos separados por coma"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-h"><span class="num">02</span><h2>Mantenimiento del hogar</h2></div>
+    <p class="block-note">En el audio dijiste que además quieren hacer jardines, pintura y “cualquier tema del hogar”. Marcá lo que aplica.</p>
+    <div class="rows" id="g-hogar">
+      <label class="row"><input type="checkbox" checked value="Jardinería y corte de césped"><span class="lbl">Jardinería y corte de césped</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Pintura"><span class="lbl">Pintura</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Goteras y reparación de techos"><span class="lbl">Goteras y reparación de techos</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Soldadura y metalmecánica"><span class="lbl">Soldadura y metalmecánica</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Aire acondicionado"><span class="lbl">Aire acondicionado</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" checked value="Corte de árboles"><span class="lbl">Corte de árboles</span><span class="chip">dicho</span></label>
+      <label class="row"><input type="checkbox" value="Electricidad"><span class="lbl">Electricidad</span></label>
+      <label class="row"><input type="checkbox" value="Plomería"><span class="lbl">Plomería</span></label>
+      <label class="row"><input type="checkbox" value="Albañilería menor"><span class="lbl">Albañilería menor</span></label>
+    </div>
+    <div class="field"><label for="hog-otro">Otros del hogar</label><input type="text" id="hog-otro" placeholder="Escribilos separados por coma"></div>
+    <p class="block-note" style="padding-top:14px">¿Esto sale desde el inicio o más adelante?</p>
+    <div class="rows" id="g-cuando">
+      <label class="row"><input type="radio" name="cuando" checked value="Desde el inicio, junto con mecánica"><span class="lbl">Desde el inicio, junto con mecánica</span></label>
+      <label class="row"><input type="radio" name="cuando" value="Más adelante (por ahora solo mecánica)"><span class="lbl">Más adelante — por ahora solo mecánica</span></label>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-h"><span class="num">03</span><h2>Zona de cobertura</h2></div>
+    <p class="block-note">Es el dato más importante de la página: la gente busca por zona.</p>
+    <div class="rows" id="g-prov">
+      <label class="row"><input type="checkbox" value="Alajuela"><span class="lbl">Alajuela</span></label>
+      <label class="row"><input type="checkbox" value="Heredia"><span class="lbl">Heredia</span></label>
+      <label class="row"><input type="checkbox" value="San José"><span class="lbl">San José</span></label>
+      <label class="row"><input type="checkbox" value="Cartago"><span class="lbl">Cartago</span></label>
+      <label class="row"><input type="checkbox" value="Guanacaste"><span class="lbl">Guanacaste</span></label>
+      <label class="row"><input type="checkbox" value="Puntarenas"><span class="lbl">Puntarenas</span></label>
+      <label class="row"><input type="checkbox" value="Limón"><span class="lbl">Limón</span></label>
+    </div>
+    <div class="field" id="f-cantones">
+      <label for="cantones">Cantones o distritos exactos <i class="must">*</i></label>
+      <input type="text" id="cantones" placeholder="Ej: Alajuela centro, Montecillos, San Rafael…">
+    </div>
+    <div class="field"><label for="distancia">¿Hasta qué distancia se mueven?</label><input type="text" id="distancia" placeholder="Ej: hasta 30 km, o “toda la GAM”"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-h"><span class="num">04</span><h2>Quién atiende y cómo lo contactan</h2></div>
+    <p class="block-note">En servicio a domicilio la gente contrata a una persona, no a una marca.</p>
+    <div class="field"><label for="nombre">Nombre del mecánico</label><input type="text" id="nombre" placeholder="Nombre y apellido"></div>
+    <div class="field"><label for="exp">Años de experiencia</label><input type="text" id="exp" placeholder="Ej: 12 años"></div>
+    <div class="field" id="f-wa">
+      <label for="wa">WhatsApp para los clientes <i class="must">*</i></label>
+      <input type="tel" id="wa" inputmode="tel" placeholder="Ej: 8888-8888">
+    </div>
+    <div class="field"><label for="horario">Horario de atención</label><input type="text" id="horario" placeholder="Ej: lunes a sábado, 7am a 6pm"></div>
+    <p class="block-note" style="padding-top:14px">¿Cómo se va a llamar?</p>
+    <div class="rows" id="g-nombre">
+      <label class="row"><input type="radio" name="marca" checked value="Yaroseg Mecánica"><span class="lbl">Yaroseg Mecánica</span></label>
+      <label class="row"><input type="radio" name="marca" value="Yaroseg Hogar"><span class="lbl">Yaroseg Hogar<small>Si va a incluir mantenimiento desde el inicio</small></span></label>
+      <label class="row"><input type="radio" name="marca" value="OTRO"><span class="lbl">Otro nombre</span></label>
+    </div>
+    <div class="field"><label for="marca-otro">Si es otro, ¿cuál?</label><input type="text" id="marca-otro" placeholder="Nombre del negocio"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-h"><span class="num">05</span><h2>Precios y fotos</h2></div>
+    <div class="rows" id="g-precio">
+      <label class="row"><input type="radio" name="precio" checked value="Cotizamos cada caso, sin precios en la página"><span class="lbl">Cotizamos cada caso<small>Sin precios en la página</small></span></label>
+      <label class="row"><input type="radio" name="precio" value="Sí ponemos precios desde"><span class="lbl">Sí queremos poner “precios desde”</span></label>
+    </div>
+    <div class="field"><label for="precios">Si van precios, ¿cuáles?</label><input type="text" id="precios" placeholder="Ej: cambio de aceite desde ₡25.000"></div>
+    <div class="field"><label for="fotos">Fotos</label><textarea id="fotos" placeholder="¿Tenés fotos de él trabajando, su carro o sus herramientas? Aunque sean del celular sirven muchísimo. Contestá sí o no acá y mandámelas por WhatsApp."></textarea></div>
+  </section>
+
+  <section class="block">
+    <div class="block-h"><span class="num">06</span><h2>Algo más que quieras agregar</h2></div>
+    <div class="field"><label for="extra">Comentarios</label><textarea id="extra" placeholder="Cualquier cosa que falte."></textarea></div>
+  </section>
+
+  <div class="trampa" aria-hidden="true"><label for="trampa">No llenar</label><input type="text" id="trampa" tabindex="-1" autocomplete="off"></div>
+
+  <div class="preview">
+    <h3>Así se va a enviar</h3>
+    <pre id="out"></pre>
+  </div>
+
+  <div class="bar">
+    <div class="bar-in">
+      <span class="count" id="count"></span>
+      <button class="btn btn-ghost" id="copy" type="button">Copiar</button>
+      <button class="btn btn-send" id="send" type="button">Enviar a Jenni</button>
+      <p class="barmsg" id="barmsg" hidden></p>
+    </div>
+  </div>
+
+  <footer>Yaroseg · formulario para armar la página</footer>
+</main>
+
+<section class="ok" id="listo" hidden>
+  <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></div>
+  <h2>Listo, ya me llegó</h2>
+  <p>Gracias Ronny. Con esto armo la página de servicios a domicilio. Si se te olvidó algo, escribime por WhatsApp y lo agrego.</p>
+  <div class="acciones">
+    <a class="btn btn-send" id="ping" href="#" target="_blank" rel="noopener">Avisarle por WhatsApp</a>
+    <button class="btn btn-ghost" id="otra" type="button">Enviar otra respuesta</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var BORRADOR = 'yaroseg-mecanica-borrador';
+  var WA_JENNI = '';   // si se pone el número aquí, el botón de aviso abre el chat directo
+  var enviado = false, avisado = false;
+
+  function $(id){ return document.getElementById(id); }
+  function picked(id){
+    var r = [], n = $(id).querySelectorAll('input:checked');
+    for (var i=0;i<n.length;i++) r.push(n[i].value);
+    return r;
+  }
+  function one(id){ var e = $(id).querySelector('input:checked'); return e ? e.value : ''; }
+  function val(id){ return ($(id).value || '').trim(); }
+  function extras(s){
+    var r = [];
+    if (s) s.split(',').forEach(function(x){ x = x.trim(); if (x) r.push(x); });
+    return r;
+  }
+  function listify(a){ return a.length ? a.map(function(s){ return '  • ' + s; }).join('\n') : '  (ninguno)'; }
+  function line(l, v){ return l + ': ' + (v || '—'); }
+
+  function datos(){
+    var marca = one('g-nombre');
+    if (marca === 'OTRO') marca = val('marca-otro') || 'otro (sin definir)';
+    return {
+      mecanica: picked('g-mec').concat(extras(val('mec-otro'))),
+      hogar: picked('g-hogar').concat(extras(val('hog-otro'))),
+      hogar_cuando: one('g-cuando'),
+      provincias: picked('g-prov'),
+      cantones: val('cantones'),
+      distancia: val('distancia'),
+      mecanico: val('nombre'),
+      experiencia: val('exp'),
+      whatsapp: val('wa'),
+      horario: val('horario'),
+      negocio: marca,
+      precios_modo: one('g-precio'),
+      precios: val('precios'),
+      fotos: val('fotos'),
+      comentarios: val('extra')
+    };
+  }
+
+  function resumen(d){
+    var t = [];
+    t.push('BRIEF YAROSEG — SERVICIOS A DOMICILIO (CR)');
+    t.push('');
+    t.push('1) MECÁNICA');           t.push(listify(d.mecanica));
+    t.push('');
+    t.push('2) MANTENIMIENTO DEL HOGAR'); t.push(listify(d.hogar));
+    t.push('  Arranque: ' + d.hogar_cuando);
+    t.push('');
+    t.push('3) COBERTURA');
+    t.push('  ' + line('Provincias', d.provincias.join(', ')));
+    t.push('  ' + line('Cantones', d.cantones));
+    t.push('  ' + line('Distancia', d.distancia));
+    t.push('');
+    t.push('4) CONTACTO');
+    t.push('  ' + line('Mecánico', d.mecanico));
+    t.push('  ' + line('Experiencia', d.experiencia));
+    t.push('  ' + line('WhatsApp', d.whatsapp));
+    t.push('  ' + line('Horario', d.horario));
+    t.push('  ' + line('Nombre del negocio', d.negocio));
+    t.push('');
+    t.push('5) PRECIOS Y FOTOS');
+    t.push('  ' + d.precios_modo + (d.precios ? ' — ' + d.precios : ''));
+    t.push('  ' + line('Fotos', d.fotos));
+    if (d.comentarios){ t.push(''); t.push('6) COMENTARIOS'); t.push('  ' + d.comentarios); }
+    return t.join('\n');
+  }
+
+  function refresh(){
+    var d = datos();
+    $('out').textContent = resumen(d);
+    var n = d.mecanica.length + d.hogar.length;
+    $('count').textContent = n + ' servicio' + (n === 1 ? '' : 's') + ' marcado' + (n === 1 ? '' : 's');
+    guardar();
+  }
+
+  /* ---- borrador en el navegador, para que no pierda lo escrito ---- */
+  function campos(){ return document.querySelectorAll('#formulario input, #formulario textarea'); }
+  function guardar(){
+    try {
+      var e = {}, c = campos();
+      for (var i=0;i<c.length;i++){
+        var el = c[i];
+        if (el.id === 'trampa') continue;
+        var k = el.id || (el.name + '|' + el.value);
+        e[k] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+      }
+      localStorage.setItem(BORRADOR, JSON.stringify(e));
+    } catch (x) {}
+  }
+  function restaurar(){
+    try {
+      var raw = localStorage.getItem(BORRADOR);
+      if (!raw) return;
+      var e = JSON.parse(raw), c = campos();
+      for (var i=0;i<c.length;i++){
+        var el = c[i];
+        if (el.id === 'trampa') continue;
+        var k = el.id || (el.name + '|' + el.value);
+        if (!(k in e)) continue;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!e[k];
+        else el.value = e[k];
+      }
+    } catch (x) {}
+  }
+  function borrar(){ try { localStorage.removeItem(BORRADOR); } catch (x) {} }
+
+  /* ---- envío ---- */
+  var insistio = false;
+  function faltantes(){
+    var f = [];
+    if (!val('cantones')) f.push(['f-cantones','cantones']);
+    if (!val('wa')) f.push(['f-wa','wa']);
+    return f;
+  }
+
+  function enviar(){
+    if (enviado) return;
+    var f = faltantes();
+    $('barmsg').hidden = true;
+    for (var i=0;i<document.querySelectorAll('.field.falta').length;i++){}
+    var marcados = document.querySelectorAll('.field.falta');
+    for (var j=0;j<marcados.length;j++) marcados[j].classList.remove('falta');
+
+    if (f.length && !insistio){
+      insistio = true;
+      for (var k=0;k<f.length;k++) $(f[k][0]).classList.add('falta');
+      $('barmsg').textContent = 'Faltan la zona y el WhatsApp — son los dos datos que la página necesita de verdad. Si no los tenés a mano, tocá Enviar otra vez y lo mando así.';
+      $('barmsg').hidden = false;
+      $(f[0][1]).scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
+
+    var d = datos();
+    var btn = $('send');
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    fetch('enviar.php', {
+      method: 'POST',
+      headers: { 'content-type':'application/json' },
+      body: JSON.stringify({
+        formulario: 'yaroseg-mecanica',
+        resumen: resumen(d),
+        datos: d,
+        trampa: val('trampa')
+      })
+    })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      if (!res.ok || !res.j.ok) throw new Error(res.j.error || 'error');
+      enviado = true;
+      borrar();
+      var texto = 'Hola Jenni, ya llené el formulario de la página de servicios a domicilio ✅';
+      $('ping').href = 'https://wa.me/' + WA_JENNI + '?text=' + encodeURIComponent(texto);
+      $('formulario').hidden = true;
+      $('listo').hidden = false;
+      window.scrollTo(0, 0);
+    })
+    .catch(function(){
+      btn.disabled = false;
+      btn.textContent = 'Enviar a Jenni';
+      $('barmsg').textContent = 'No se pudo enviar. Revisá la conexión y tocá Enviar otra vez — lo que escribiste quedó guardado. Si sigue fallando, tocá Copiar y mandámelo por WhatsApp.';
+      $('barmsg').hidden = false;
+    });
+  }
+
+  document.addEventListener('input', refresh);
+  document.addEventListener('change', refresh);
+  $('send').addEventListener('click', enviar);
+  $('otra').addEventListener('click', function(){
+    enviado = false; insistio = false;
+    $('send').disabled = false;
+    $('send').textContent = 'Enviar a Jenni';
+    $('listo').hidden = true;
+    $('formulario').hidden = false;
+    window.scrollTo(0, 0);
+  });
+
+  $('copy').addEventListener('click', function(){
+    var txt = resumen(datos()), b = $('copy'), old = 'Copiar';
+    function hecho(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = old; }, 1600); }
+    function seleccionar(){
+      var r = document.createRange(); r.selectNodeContents($('out'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = 'Seleccioná y copiá'; setTimeout(function(){ b.textContent = old; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(hecho, seleccionar);
+    else seleccionar();
+  });
+
+  restaurar();
+  refresh();
+})();
+</script>
+</body>
+</html>

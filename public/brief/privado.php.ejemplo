@@ -1,0 +1,8 @@
+<?php
+// Copiá este archivo como "privado.php" y subilo a public_html/brief/
+// No se sube al repositorio: es donde van los datos que no deben ser públicos.
+
+return array(
+    // A dónde llega el aviso cuando alguien envía un formulario.
+    'correo_aviso' => 'TU-CORREO@ejemplo.com',
+);
