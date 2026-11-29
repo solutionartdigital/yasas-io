@@ -31,6 +31,7 @@ $ajustes = array(
     'yaroseg-mecanica' => 'Yaroseg - Servicios a domicilio (CR)',
     'yaroseg-contacto' => 'Yaroseg Digital - Contacto',
     'yaroseg-vending'  => 'Yaroseg Vending - Contacto',
+    'otoya-cita'       => 'Centro Medico Otoya - Solicitud de cita',
     'prueba'           => 'Prueba',
   ),
 );
