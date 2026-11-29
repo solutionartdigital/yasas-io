@@ -15,6 +15,13 @@ $ajustes = array(
   'clave_hash'    => '3e8faf763fa71d33038f5c1b022a7f36deb94318482a019a0c20c681eb853393',
   'clave_vueltas' => 120000,
 
+
+  // Autoprueba: clave de juguete, publica a proposito. Solo comprueba que el
+  // servidor calcula el mismo PBKDF2 que la maquina donde se genero el hash.
+  // No da acceso a nada. Se ve en respuestas.php?autoprueba=1
+  'auto_clave' => 'comprobacion-de-algoritmo',
+  'auto_hash'  => 'b1bec28ab8da26dc2039c60798da6eb354617158856e0e7d6617efdd1a3fa86a',
+
   // Sin privado.php no se manda ningun correo: las respuestas se ven en el panel.
   'correo_aviso' => '',
   'remitente'    => 'formularios@yasas.io',

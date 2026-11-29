@@ -125,6 +125,24 @@ td:first-child{color:var(--muted);padding-right:14px;white-space:nowrap}
 
   <h1>Respuestas</h1>
   <p class="muted">Panel privado.</p>
+
+  <?php if (isset($_GET['autoprueba'])):
+      $pbkdf2_ok = function_exists('hash_pbkdf2');
+      $coincide = $pbkdf2_ok && !empty($cfg['auto_clave']) && !empty($cfg['auto_hash'])
+          && hash_equals((string) $cfg['auto_hash'],
+                 hash_pbkdf2('sha256', $cfg['auto_clave'], $cfg['clave_sal'], (int) $cfg['clave_vueltas'], 0, false));
+  ?>
+  <div class="card">
+    <table>
+      <tr><td>PHP</td><td><?= e(PHP_VERSION) ?></td></tr>
+      <tr><td>hash_pbkdf2</td><td><?= $pbkdf2_ok ? '<span class="si">disponible</span>' : '<span class="no">falta</span>' ?></td></tr>
+      <tr><td>Clave del panel</td><td><?= $coincide
+          ? '<span class="si">el servidor calcula el mismo hash — la clave va a funcionar</span>'
+          : '<span class="no">el servidor calcula un hash distinto — la clave NO va a funcionar</span>' ?></td></tr>
+    </table>
+    <p class="muted" style="margin:12px 0 0">Esta comprobación usa una clave de juguete, no la real.</p>
+  </div>
+  <?php endif; ?>
   <div class="card">
     <form method="post">
       <label for="clave">Clave</label>
