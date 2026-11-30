@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Datos para su sitio web — Centro Médico Otoya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#FBFDFD; --card:#FFFFFF; --mist:#F3FAF9; --line:#E2ECEB; --line-soft:#EFF5F4;
+  --ink:#12333F; --ink-soft:#4C6A76;
+  --teal:#097878; --teal-text:#076E6E; --teal-deep:#06605F; --aqua:#48CCC0; --aqua-pale:#DCF1EE;
+  --navy:#0A2832; --on-navy:#FFFFFF; --on-navy-soft:#B6CFD8;
+  --rojo:#A3231B; --rojo-pale:#FDEDEB;
+  --ambar:#8A5A00; --ambar-pale:#FCF2DC;
+  --display:'Outfit','Avenir Next',-apple-system,BlinkMacSystemFont,sans-serif;
+  --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--teal-text)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+
+/* ---------- encabezado ---------- */
+.top{background:var(--navy);color:var(--on-navy);padding-block:calc(30px + env(safe-area-inset-top,0px)) 32px}
+.top h1{font-size:clamp(25px,5.4vw,34px);font-weight:700;color:var(--on-navy)}
+.top .marca{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.top .marca b{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.1em;line-height:1;display:block;color:var(--on-navy)}
+.top .marca small{font-family:var(--display);font-weight:600;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--aqua);display:block;margin-top:3px}
+.top p{color:var(--on-navy-soft);margin-top:12px;font-size:15.5px;max-width:52ch}
+
+/* ---------- instrucciones ---------- */
+.guia{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:-22px;position:relative;z-index:2;box-shadow:0 2px 5px rgba(18,51,63,.05),0 20px 44px -26px rgba(18,51,63,.3)}
+.guia h2{font-size:17px;font-weight:600;margin-bottom:14px}
+.guia ol{margin:0;padding-left:20px;font-size:15px;color:var(--ink-soft)}
+.guia li{margin-bottom:9px}
+.guia li:last-child{margin-bottom:0}
+.guia strong{color:var(--ink)}
+
+/* ---------- progreso ---------- */
+.prog-caja{position:sticky;top:0;z-index:30;background:rgba(251,253,253,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-block:11px;margin-top:26px}
+.prog-in{display:flex;align-items:center;gap:13px}
+.prog-barra{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden;min-width:0}
+.prog-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--aqua));border-radius:99px;transition:width .4s cubic-bezier(.22,.8,.3,1)}
+.prog-txt{font-family:var(--mono);font-size:12px;color:var(--ink-soft);flex:0 0 auto}
+
+/* ---------- bloques ---------- */
+.bloque{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:20px;overflow:hidden}
+.bloque-h{padding:19px 20px 6px;display:flex;gap:13px;align-items:baseline}
+.num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--teal);flex:0 0 auto;padding-top:3px}
+.bloque-h h2{font-size:19px;font-weight:600}
+.nota{padding:0 20px 14px 45px;color:var(--ink-soft);font-size:14.2px;line-height:1.55}
+.nota.alerta{color:var(--ambar);background:var(--ambar-pale);margin:0 20px 14px 45px;padding:11px 13px;border-radius:9px;font-size:13.8px}
+
+.campo{padding:14px 20px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:7px}
+.campo > label{font-size:12.5px;font-weight:600;letter-spacing:.055em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.req{color:var(--rojo);background:var(--rojo-pale);font-size:9.5px;letter-spacing:.07em;padding:3px 7px;border-radius:4px;font-weight:700}
+.sabido{color:var(--teal-deep);background:var(--aqua-pale);font-size:9.5px;letter-spacing:.07em;padding:3px 7px;border-radius:4px;font-weight:700;text-transform:uppercase}
+.pista{font-size:13px;color:var(--ink-soft);font-weight:400;text-transform:none;letter-spacing:0;line-height:1.5;display:block;width:100%}
+.campo input[type=text],.campo input[type=tel],.campo input[type=email],.campo textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 13px}
+.campo textarea{min-height:84px;resize:vertical}
+.campo input:focus,.campo textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--aqua-pale)}
+
+.filas{display:flex;flex-direction:column}
+.fila{display:flex;align-items:flex-start;gap:12px;padding:12px 20px;border-top:1px solid var(--line-soft);cursor:pointer}
+.fila input[type=checkbox],.fila input[type=radio]{appearance:none;-webkit-appearance:none;margin:1px 0 0;flex:0 0 auto;width:22px;height:22px;border:2px solid var(--line);background:var(--card);cursor:pointer}
+.fila input[type=checkbox]{border-radius:6px}
+.fila input[type=radio]{border-radius:50%}
+.fila input:checked{background:var(--teal);border-color:var(--teal)}
+.fila input[type=checkbox]:checked{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 12.5l5 5 10-10'/></svg>");background-size:15px;background-repeat:no-repeat;background-position:center}
+.fila input[type=radio]:checked{box-shadow:inset 0 0 0 4px var(--card)}
+.fila input:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
+.fila .et{flex:1;min-width:0;font-size:15.5px}
+.fila .et small{display:block;color:var(--ink-soft);font-size:12.8px;margin-top:1px;line-height:1.45}
+.marca-chip{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-deep);background:var(--aqua-pale);border-radius:4px;padding:3px 6px;margin-top:3px}
+
+/* ---------- barra inferior ---------- */
+.barra{position:sticky;bottom:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  margin-left:calc(-1 * max(18px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(18px,env(safe-area-inset-right,0px)));
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));margin-top:26px}
+.barra-in{max-width:720px;margin:0 auto;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.guardado{flex:1;min-width:120px;font-size:12.8px;color:var(--ink-soft)}
+.btn{font:inherit;font-weight:600;font-size:15.5px;border-radius:10px;padding:13px 22px;border:1.5px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-env{background:var(--teal);color:#fff;flex:1 1 180px}
+.btn-env:hover{background:var(--teal-deep)}
+.btn-env[disabled]{opacity:.6;cursor:default}
+.btn-sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-sec:hover{border-color:var(--teal);color:var(--teal-text)}
+.btn:focus-visible{outline:2.5px solid var(--teal);outline-offset:3px}
+.aviso{flex:1 1 100%;font-size:13.5px;margin:0;color:var(--rojo);line-height:1.5}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ---------- final ---------- */
+.listo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 24px;text-align:center;margin-top:30px}
+.listo .tick{width:62px;height:62px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.listo h2{font-size:23px;margin-bottom:10px}
+.listo p{color:var(--ink-soft);max-width:44ch;margin:0 auto}
+footer{color:var(--ink-soft);font-size:13px;text-align:center;padding-block:24px 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="marca">
+      <svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <g stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M20 3.5a22 22 0 0 0-13 9" stroke="#48CCC0"/><path d="M28 3.5a22 22 0 0 1 13 9" stroke="#48CCC0"/>
+          <path d="M20 44.5a22 22 0 0 1-13-9" stroke="#48CCC0"/><path d="M28 44.5a22 22 0 0 0 13-9" stroke="#48CCC0"/>
+          <path d="M14.5 10.5a17 17 0 0 0 0 27" stroke="#2BB3AC"/><path d="M33.5 10.5a17 17 0 0 1 0 27" stroke="#2BB3AC"/>
+          <path d="M18.5 16a10.5 10.5 0 0 0 0 16" stroke="#6FE0D4"/><path d="M29.5 16a10.5 10.5 0 0 1 0 16" stroke="#6FE0D4"/>
+        </g>
+        <path d="M24 16v7.5" stroke="#6FE0D4" stroke-width="3" stroke-linecap="round"/>
+        <rect x="21" y="23" width="6" height="9.5" rx="3" fill="#6FE0D4"/>
+      </svg>
+      <span><b>OTOYA</b><small>Centro Médico</small></span>
+    </div>
+    <h1>Datos para su sitio web</h1>
+    <p>Con esta información dejamos la página lista y publicada. Todo lo que conteste acá nos evita tener que volver a molestarla después.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="guia">
+    <h2>Cómo llenarlo</h2>
+    <ol>
+      <li>Toma unos <strong>15 minutos</strong>. No hay que hacerlo de una sola vez: lo que escriba <strong>se guarda solo en este teléfono o computadora</strong>, puede cerrar y volver después desde el mismo enlace.</li>
+      <li>Lo marcado <span class="req">OBLIGATORIO</span> es lo que impide publicar la página. El resto suma, pero se puede dejar en blanco.</li>
+      <li>Donde dice <span class="sabido">ya lo tenemos</span> ya pusimos lo que encontramos en su Instagram. <strong>Solo confirme o corrija.</strong></li>
+      <li>Si algo no aplica o no lo sabe, escriba <strong>“no aplica”</strong> o déjelo vacío. Es mejor un vacío que un dato inventado.</li>
+      <li>Al final toque <strong>Enviar</strong>. Las fotos y el logo van aparte, por WhatsApp.</li>
+    </ol>
+  </section>
+
+  <div class="prog-caja">
+    <div class="prog-in">
+      <div class="prog-barra"><i id="barra"></i></div>
+      <span class="prog-txt" id="prog">0 de 0</span>
+    </div>
+  </div>
+
+  <main id="formulario">
+
+  <!-- 01 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">01</span><h2>Datos del centro</h2></div>
+    <p class="nota">Esto aparece en la página, en Google y en la factura.</p>
+
+    <div class="campo">
+      <label for="c-nombre">Nombre comercial <span class="req">OBLIGATORIO</span> <span class="sabido">ya lo tenemos</span>
+        <span class="pista">Como quiere que se lea en la página.</span></label>
+      <input type="text" id="c-nombre" data-req="1" value="Centro Médico Otoya">
+    </div>
+    <div class="campo">
+      <label for="c-legal">Nombre legal y cédula jurídica <span class="req">OBLIGATORIO</span>
+        <span class="pista">El de la sociedad o la persona física que factura. Va en el aviso legal del sitio.</span></label>
+      <input type="text" id="c-legal" data-req="1" placeholder="Ej: Servicios Médicos Otoya S.A. · 3-101-XXXXXX">
+    </div>
+    <div class="campo">
+      <label for="c-dir">Dirección exacta, con señas <span class="req">OBLIGATORIO</span>
+        <span class="pista">Como se la daría a un paciente por teléfono. En Costa Rica las señas valen más que la dirección formal.</span></label>
+      <textarea id="c-dir" data-req="1" placeholder="Ej: Barrio Otoya, 100 metros norte y 25 este de la Iglesia Santa Teresita, edificio de dos pisos color blanco, segunda puerta."></textarea>
+    </div>
+    <div class="campo">
+      <label for="c-maps">Enlace de Google Maps o Waze
+        <span class="pista">Si ya tienen ficha en Google, pegue el enlace. Si no la tienen, escriba “no tenemos” y se la creamos.</span></label>
+      <input type="text" id="c-maps" placeholder="Pegue el enlace acá">
+    </div>
+    <div class="campo">
+      <label for="c-ref">Puntos de referencia y parqueo
+        <span class="pista">¿Hay parqueo propio? ¿Dónde se puede parquear? ¿Llega algún bus cerca?</span></label>
+      <textarea id="c-ref" placeholder="Ej: parqueo propio para 3 carros al costado del edificio; también hay parqueo público a 50 metros."></textarea>
+    </div>
+    <div class="campo">
+      <label for="c-wa">WhatsApp para pacientes <span class="req">OBLIGATORIO</span> <span class="sabido">ya lo tenemos</span>
+        <span class="pista">Es el botón más usado de toda la página.</span></label>
+      <input type="tel" id="c-wa" data-req="1" value="8403-0777">
+    </div>
+    <div class="campo">
+      <label for="c-tel">Otro teléfono (fijo o segundo número)</label>
+      <input type="tel" id="c-tel" placeholder="Ej: 2222-3333">
+    </div>
+    <div class="campo">
+      <label for="c-mail">Correo electrónico <span class="req">OBLIGATORIO</span>
+        <span class="pista">A donde quiere que lleguen las solicitudes de cita.</span></label>
+      <input type="email" id="c-mail" data-req="1" placeholder="nombre@correo.com">
+    </div>
+    <div class="campo">
+      <label for="c-redes">Redes sociales <span class="sabido">ya lo tenemos</span>
+        <span class="pista">Instagram ya lo tenemos. Agregue Facebook, TikTok o lo que tengan.</span></label>
+      <textarea id="c-redes">Instagram: @centro_medico_otoya</textarea>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">02</span><h2>Horario de atención</h2></div>
+    <p class="nota alerta">En la página pusimos <strong>lunes a viernes de 8:00 a.m. a 5:00 p.m. y sábados de 8:00 a.m. a 12:00 m.d.</strong> Fue un supuesto nuestro. Corríjalo, porque de esto depende el calendario de citas del sitio.</p>
+    <div class="campo">
+      <label for="h-lv">Lunes a viernes <span class="req">OBLIGATORIO</span></label>
+      <input type="text" id="h-lv" data-req="1" value="8:00 a.m. a 5:00 p.m.">
+    </div>
+    <div class="campo">
+      <label for="h-sab">Sábado <span class="req">OBLIGATORIO</span>
+        <span class="pista">Si no abren, escriba “cerrado”.</span></label>
+      <input type="text" id="h-sab" data-req="1" value="8:00 a.m. a 12:00 m.d.">
+    </div>
+    <div class="campo">
+      <label for="h-dom">Domingo y feriados</label>
+      <input type="text" id="h-dom" value="Cerrado">
+    </div>
+    <div class="campo">
+      <label for="h-extra">¿Cierran a mediodía o tienen algún horario especial?
+        <span class="pista">Ej: “cerramos de 12 a 1 para almuerzo”, o “los martes solo por la tarde”.</span></label>
+      <textarea id="h-extra" placeholder="Si no, deje vacío."></textarea>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">03</span><h2>Quién atiende</h2></div>
+    <p class="nota">En servicio médico la gente escoge a la persona, no a la marca. Esta es la sección que más convence.</p>
+    <div class="campo">
+      <label for="d-nombre">Nombre completo, tal como quiere que aparezca <span class="req">OBLIGATORIO</span> <span class="sabido">ya lo tenemos</span>
+        <span class="pista">Confirme la grafía: lo tomamos de una publicación de Instagram.</span></label>
+      <input type="text" id="d-nombre" data-req="1" value="Dra. Cinthya Pichardo">
+    </div>
+    <div class="campo">
+      <label for="d-codigo">Código del Colegio de Médicos y Cirujanos <span class="req">OBLIGATORIO</span>
+        <span class="pista">Es un requisito para publicidad médica en Costa Rica y da confianza al paciente.</span></label>
+      <input type="text" id="d-codigo" data-req="1" placeholder="Ej: MED-12345">
+    </div>
+    <div class="campo">
+      <label for="d-espec">Especialidad exacta <span class="req">OBLIGATORIO</span>
+        <span class="pista">Escríbalo como está en su título. No queremos atribuirle una especialidad que no tiene.</span></label>
+      <input type="text" id="d-espec" data-req="1" placeholder="Ej: Médico general con formación en ultrasonido diagnóstico">
+    </div>
+    <div class="campo">
+      <label for="d-form">Universidad, postgrados y certificaciones
+        <span class="pista">Dónde estudió y qué cursos de ultrasonido ha llevado, con el año si lo recuerda.</span></label>
+      <textarea id="d-form" placeholder="Ej: Universidad de Ciencias Médicas (UCIMED), 2014. Curso de ultrasonido abdominal, 2019…"></textarea>
+    </div>
+    <div class="campo">
+      <label for="d-anios">Años de experiencia</label>
+      <input type="text" id="d-anios" placeholder="Ej: 10 años, de los cuales 6 haciendo ultrasonidos">
+    </div>
+    <div class="campo">
+      <label for="d-bio">En sus palabras: ¿por qué hace esto?
+        <span class="pista">Dos o tres líneas, como se lo contaría a un paciente. De acá sale el texto de la página. No se publica literal sin que usted lo apruebe.</span></label>
+      <textarea id="d-bio" placeholder="Ej: Me dediqué al ultrasonido porque me cansé de ver pacientes esperando semanas por un resultado…"></textarea>
+    </div>
+    <div class="campo">
+      <label for="d-otros">¿Alguien más atiende en el centro?
+        <span class="pista">Otros médicos, asistente o recepción. Nombre y qué hace cada uno.</span></label>
+      <textarea id="d-otros" placeholder="Si atiende usted sola, escriba “solo yo”."></textarea>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">04</span><h2>Estudios que realizan</h2></div>
+    <p class="nota alerta">Esta lista la armamos nosotros suponiendo lo habitual en una clínica de ultrasonido. <strong>Desmarque todo lo que NO hagan.</strong> Prometer un estudio que no se hace es el peor error que puede tener la página.</p>
+    <div class="filas" id="g-estudios">
+      <label class="fila"><input type="checkbox" checked value="Ultrasonido de mama"><span class="et">Ultrasonido de mama</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Ultrasonido abdominal"><span class="et">Ultrasonido abdominal</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Valoración multiparamétrica del hígado"><span class="et">Valoración multiparamétrica del hígado<small>Lo pusimos como su estudio distintivo, porque lo publican</small></span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Ultrasonido de tiroides"><span class="et">Ultrasonido de tiroides</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Ultrasonido obstétrico"><span class="et">Ultrasonido obstétrico<small>Control de embarazo</small></span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Pélvico y transvaginal"><span class="et">Pélvico y transvaginal</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Próstata y vías urinarias"><span class="et">Próstata y vías urinarias</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Doppler vascular"><span class="et">Doppler vascular<small>Arterias y venas de piernas o cuello</small></span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Partes blandas y articulaciones"><span class="et">Partes blandas y articulaciones</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" value="Consulta médica general"><span class="et">Consulta médica general<small>Aparte del ultrasonido</small></span></label>
+      <label class="fila"><input type="checkbox" value="Ultrasonido de testículo"><span class="et">Ultrasonido de testículo</span></label>
+      <label class="fila"><input type="checkbox" value="Ultrasonido pediátrico"><span class="et">Ultrasonido pediátrico</span></label>
+      <label class="fila"><input type="checkbox" value="Biopsias o punciones guiadas por ultrasonido"><span class="et">Biopsias o punciones guiadas por ultrasonido</span></label>
+      <label class="fila"><input type="checkbox" value="Electrocardiograma"><span class="et">Electrocardiograma</span></label>
+      <label class="fila"><input type="checkbox" value="Laboratorio clínico"><span class="et">Laboratorio clínico</span></label>
+    </div>
+    <div class="campo">
+      <label for="e-otros">Otros estudios que sí hacen y no están en la lista</label>
+      <input type="text" id="e-otros" placeholder="Sepárelos con coma">
+    </div>
+    <div class="campo">
+      <label for="e-no">¿Hay algo que la gente pide seguido y ustedes NO hacen?
+        <span class="pista">Lo ponemos claro en la página para que no lleguen en balde. Ej: mamografía, rayos X, TAC.</span></label>
+      <input type="text" id="e-no" placeholder="Ej: no hacemos mamografía ni rayos X">
+    </div>
+    <div class="campo">
+      <label for="e-equipo">¿Qué equipo de ultrasonido usan?
+        <span class="pista">Marca y modelo. Suena a detalle pero es de lo que más distingue a una clínica seria.</span></label>
+      <input type="text" id="e-equipo" placeholder="Ej: Mindray DC-70, Samsung HS60, GE Voluson…">
+    </div>
+    <div class="campo">
+      <label for="e-duracion">¿Cuánto dura cada estudio en la realidad?
+        <span class="pista">Pusimos entre 20 y 45 minutos según el estudio, pero fue un supuesto. Si todos le toman parecido, basta con un número.</span></label>
+      <textarea id="e-duracion" placeholder="Ej: la mayoría 30 minutos; el de hígado 45."></textarea>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">05</span><h2>Entrega de resultados</h2></div>
+    <p class="nota alerta">El titular de la página dice hoy <strong>“ultrasonidos con lectura el mismo día”</strong>. Es el argumento más fuerte que tiene el sitio — y también el que la puede meter en problemas si no es exacto. Por favor confirme.</p>
+    <div class="filas" id="g-entrega">
+      <label class="fila"><input type="radio" name="entrega" checked value="Sí, el mismo día de la cita"><span class="et">Sí, el mismo día de la cita</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="radio" name="entrega" value="Al día siguiente"><span class="et">Al día siguiente</span></label>
+      <label class="fila"><input type="radio" name="entrega" value="Entre 2 y 3 días"><span class="et">Entre 2 y 3 días</span></label>
+      <label class="fila"><input type="radio" name="entrega" value="Depende del estudio"><span class="et">Depende del estudio<small>Explique abajo cuáles son más lentos</small></span></label>
+    </div>
+    <div class="campo">
+      <label for="r-detalle">Si depende del estudio, ¿cuáles tardan más?</label>
+      <input type="text" id="r-detalle" placeholder="Deje vacío si todos salen igual">
+    </div>
+    <p class="nota" style="padding-top:14px">¿Cómo entregan el reporte?</p>
+    <div class="filas" id="g-formato">
+      <label class="fila"><input type="checkbox" checked value="Impreso, en el momento"><span class="et">Impreso, en el momento</span></label>
+      <label class="fila"><input type="checkbox" value="PDF por WhatsApp"><span class="et">PDF por WhatsApp</span></label>
+      <label class="fila"><input type="checkbox" value="PDF por correo"><span class="et">PDF por correo</span></label>
+      <label class="fila"><input type="checkbox" value="Se entregan también las imágenes"><span class="et">Se entregan también las imágenes<small>En papel, USB o digital</small></span></label>
+    </div>
+    <div class="campo">
+      <label for="r-explica">¿Explica los resultados al paciente en el momento?
+        <span class="pista">Es un diferenciador real frente a un centro grande donde un técnico toma las imágenes y el paciente se va sin saber nada.</span></label>
+      <textarea id="r-explica" placeholder="Ej: sí, le explico qué se vio mientras hago el estudio y le respondo preguntas."></textarea>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">06</span><h2>Preparación de los estudios</h2></div>
+    <p class="nota">Esta sección de la página es la que más llamadas le va a ahorrar. Escribimos las preparaciones estándar; <strong>confirme que coinciden con su protocolo</strong>.</p>
+    <div class="filas" id="g-prep">
+      <label class="fila"><input type="checkbox" checked value="Abdominal e hígado: ayuno de 8 horas"><span class="et">Abdominal e hígado: <b>ayuno de 8 horas</b></span><span class="marca-chip">confirmar</span></label>
+      <label class="fila"><input type="checkbox" checked value="Pélvico y vías urinarias: vejiga llena, 1 litro de agua una hora antes"><span class="et">Pélvico y vías urinarias: <b>vejiga llena</b><small>1 litro de agua una hora antes</small></span><span class="marca-chip">confirmar</span></label>
+      <label class="fila"><input type="checkbox" checked value="Transvaginal: vejiga vacía"><span class="et">Transvaginal: <b>vejiga vacía</b></span><span class="marca-chip">confirmar</span></label>
+      <label class="fila"><input type="checkbox" checked value="Mama, tiroides, partes blandas y Doppler: sin preparación"><span class="et">Mama, tiroides, partes blandas y Doppler: <b>sin preparación</b></span><span class="marca-chip">confirmar</span></label>
+      <label class="fila"><input type="checkbox" checked value="Obstétrico: según el trimestre"><span class="et">Obstétrico: <b>según el trimestre</b></span><span class="marca-chip">confirmar</span></label>
+    </div>
+    <div class="campo">
+      <label for="p-correcciones">Correcciones o preparaciones que falten
+        <span class="pista">Desmarque arriba lo que esté mal y explique acá cómo es en su caso.</span></label>
+      <textarea id="p-correcciones" placeholder="Ej: para el abdominal pedimos 6 horas de ayuno, no 8."></textarea>
+    </div>
+    <div class="campo">
+      <label for="p-traer">¿Qué debe traer el paciente?
+        <span class="pista">Pusimos: cédula, orden médica si la tiene, estudios anteriores y lista de medicamentos.</span></label>
+      <textarea id="p-traer" placeholder="Agregue o corrija."></textarea>
+    </div>
+    <div class="campo">
+      <label>¿Se puede hacer el estudio sin orden médica? <span class="req">OBLIGATORIO</span></label>
+      <div class="filas" id="g-orden" style="margin:4px -20px -14px">
+        <label class="fila"><input type="radio" name="orden" data-req="1" value="Sí, no hace falta orden médica"><span class="et">Sí, no hace falta orden médica</span></label>
+        <label class="fila"><input type="radio" name="orden" value="Sí, pero se recomienda traerla"><span class="et">Sí, pero se recomienda traerla</span></label>
+        <label class="fila"><input type="radio" name="orden" value="No, siempre se necesita orden médica"><span class="et">No, siempre se necesita orden médica</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">07</span><h2>Precios</h2></div>
+    <p class="nota">Hoy la página no muestra precios: dice que escriban por WhatsApp. Funciona, pero publicar precios filtra a quien no va a venir y le ahorra consultas.</p>
+    <div class="filas" id="g-precios">
+      <label class="fila"><input type="radio" name="precios" checked value="No publicar precios, cotizar por WhatsApp"><span class="et">No publicar precios<small>Como está hoy: se cotiza por WhatsApp</small></span></label>
+      <label class="fila"><input type="radio" name="precios" value="Publicar precio de cada estudio"><span class="et">Publicar el precio de cada estudio</span></label>
+      <label class="fila"><input type="radio" name="precios" value="Publicar un precio desde"><span class="et">Publicar solo un “desde”<small>Ej: ultrasonidos desde ₡25.000</small></span></label>
+    </div>
+    <div class="campo">
+      <label for="pr-lista">Si van precios, escríbalos acá
+        <span class="pista">Un estudio por línea con su monto.</span></label>
+      <textarea id="pr-lista" placeholder="Ultrasonido abdominal — ₡30.000&#10;Ultrasonido de mama — ₡35.000&#10;…"></textarea>
+    </div>
+    <div class="campo">
+      <label for="pr-consulta">¿La consulta se cobra aparte del estudio?</label>
+      <input type="text" id="pr-consulta" placeholder="Ej: no, va incluida / sí, ₡15.000">
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">08</span><h2>Pagos y seguros</h2></div>
+    <p class="nota alerta">Pusimos <strong>SINPE Móvil, tarjeta, efectivo y factura electrónica</strong> porque es lo normal. Confirme.</p>
+    <div class="filas" id="g-pagos">
+      <label class="fila"><input type="checkbox" checked value="SINPE Móvil"><span class="et">SINPE Móvil</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Tarjeta de débito o crédito"><span class="et">Tarjeta de débito o crédito</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Efectivo"><span class="et">Efectivo</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" checked value="Factura electrónica"><span class="et">Factura electrónica</span><span class="marca-chip">supuesto</span></label>
+      <label class="fila"><input type="checkbox" value="Transferencia bancaria"><span class="et">Transferencia bancaria</span></label>
+      <label class="fila"><input type="checkbox" value="Pago en dólares"><span class="et">Pago en dólares</span></label>
+    </div>
+    <div class="campo">
+      <label for="pg-sinpe">Número de SINPE Móvil y a nombre de quién
+        <span class="pista">Solo si quiere que aparezca en la página. Si prefiere darlo solo por WhatsApp, deje vacío.</span></label>
+      <input type="text" id="pg-sinpe" placeholder="Ej: 8403-0777, a nombre de…">
+    </div>
+    <div class="campo">
+      <label for="pg-seguros">¿Trabajan con seguros médicos?
+        <span class="pista">¿Cuáles? ¿Cobran directo al seguro o el paciente paga y pide reembolso?</span></label>
+      <textarea id="pg-seguros" placeholder="Ej: INS y Assa por reembolso; el paciente paga y le damos la factura. / No trabajamos con seguros."></textarea>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">09</span><h2>Cómo agendan las citas</h2></div>
+    <p class="nota">La página ya tiene un calendario donde el paciente escoge día y hora. Necesitamos saber cómo encaja con lo que ustedes hacen hoy.</p>
+    <div class="campo">
+      <label for="a-hoy">¿Cómo agendan hoy? <span class="req">OBLIGATORIO</span>
+        <span class="pista">¿WhatsApp, llamada, agenda de papel, algún sistema? ¿Quién contesta?</span></label>
+      <textarea id="a-hoy" data-req="1" placeholder="Ej: todo por WhatsApp, lo contesto yo misma entre pacientes."></textarea>
+    </div>
+    <div class="filas" id="g-agenda">
+      <label class="fila"><input type="radio" name="agenda" checked value="Que llegue la solicitud y nosotros confirmamos"><span class="et">Que la solicitud llegue y ustedes confirman<small>Como está hoy. El espacio no se bloquea solo.</small></span></label>
+      <label class="fila"><input type="radio" name="agenda" value="Queremos agenda en línea que se bloquee sola"><span class="et">Agenda en línea de verdad<small>Que el espacio se aparte solo y se sincronice con su calendario. Requiere una cuenta aparte, se lo explicamos.</small></span></label>
+    </div>
+    <div class="campo">
+      <label for="a-sincita">¿Atienden sin cita?</label>
+      <input type="text" id="a-sincita" placeholder="Ej: sí, si hay campo / no, solo con cita">
+    </div>
+    <div class="campo">
+      <label for="a-cancela">Política de cancelación
+        <span class="pista">Pusimos “avise con 4 horas y reprogramamos sin costo”. Corríjalo si es otra.</span></label>
+      <input type="text" id="a-cancela" value="Avisar con 4 horas de anticipación, se reprograma sin costo">
+    </div>
+    <div class="campo">
+      <label for="a-urgencia">¿Hacen estudios de urgencia o el mismo día?</label>
+      <input type="text" id="a-urgencia" placeholder="Ej: sí, si hay campo llamando antes de las 10 a.m.">
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">10</span><h2>Permisos y datos legales</h2></div>
+    <p class="nota">Un sitio de salud que pide datos a pacientes necesita esto. Es lo que protege a la clínica.</p>
+    <div class="campo">
+      <label for="l-minsa">Número de habilitación del Ministerio de Salud <span class="req">OBLIGATORIO</span>
+        <span class="pista">El del establecimiento. Si está en trámite, escriba “en trámite”.</span></label>
+      <input type="text" id="l-minsa" data-req="1" placeholder="Ej: HAB-XXXX-2026">
+    </div>
+    <div class="campo">
+      <label for="l-privacidad">¿Quién es el responsable del manejo de datos de pacientes?
+        <span class="pista">Nombre y correo. Va en la política de privacidad, por la Ley 8968 de protección de datos.</span></label>
+      <input type="text" id="l-privacidad" placeholder="Ej: Dra. ... · correo de contacto">
+    </div>
+    <div class="campo">
+      <label for="l-ojo">¿Hay algo que por norma NO puedan publicar?
+        <span class="pista">El Colegio de Médicos tiene reglas sobre publicidad médica: testimonios, fotos de antes y después, promesas de resultado. Si sabe de alguna, dígalo.</span></label>
+      <textarea id="l-ojo" placeholder="Si no está segura, déjelo vacío y lo revisamos nosotros."></textarea>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">11</span><h2>Logo y fotografías</h2></div>
+    <p class="nota alerta">Esto <strong>no se sube acá</strong>: mándelo por WhatsApp. Acá solo díganos qué tiene, para saber qué esperar.</p>
+    <div class="filas" id="g-material">
+      <label class="fila"><input type="checkbox" value="Tengo el logo en archivo original (AI, EPS, SVG o PDF)"><span class="et">Tengo el logo en <b>archivo original</b><small>AI, EPS, SVG o PDF. Hoy lo tuvimos que redibujar a partir de una foto de Instagram.</small></span></label>
+      <label class="fila"><input type="checkbox" value="Tengo el logo solo en imagen (JPG o PNG)"><span class="et">Tengo el logo solo en imagen<small>JPG o PNG</small></span></label>
+      <label class="fila"><input type="checkbox" value="Tengo foto profesional de la doctora"><span class="et">Tengo foto profesional de la doctora<small>Es la foto más importante de la página</small></span></label>
+      <label class="fila"><input type="checkbox" value="Tengo fotos del consultorio"><span class="et">Tengo fotos del consultorio</span></label>
+      <label class="fila"><input type="checkbox" value="Tengo fotos del equipo de ultrasonido"><span class="et">Tengo fotos del equipo de ultrasonido</span></label>
+      <label class="fila"><input type="checkbox" value="Tengo fotos de la fachada o la entrada"><span class="et">Tengo fotos de la fachada o la entrada<small>Ayuda a que el paciente encuentre el lugar</small></span></label>
+      <label class="fila"><input type="checkbox" value="No tengo fotos, necesito que me ayuden"><span class="et">No tengo fotos y necesito ayuda</span></label>
+    </div>
+    <div class="campo">
+      <label for="m-colores">¿Tienen colores de marca definidos?
+        <span class="pista">Tomamos el verde azulado y el naranja de sus publicaciones. Si hay códigos oficiales, páselos.</span></label>
+      <input type="text" id="m-colores" placeholder="Ej: #0C8484 y #E77E3C / no sabemos">
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="bloque">
+    <div class="bloque-h"><span class="num">12</span><h2>Qué quieren lograr</h2></div>
+    <p class="nota">Esto decide qué va de primero en la página y qué se deja de lado.</p>
+    <div class="campo">
+      <label for="o-meta">¿Para qué quiere la página, sobre todo? <span class="req">OBLIGATORIO</span>
+        <span class="pista">Ej: que lleguen más pacientes nuevos, que la encuentren en Google, verse formal frente a otros médicos que refieren.</span></label>
+      <textarea id="o-meta" data-req="1" placeholder="Escriba con sus palabras."></textarea>
+    </div>
+    <div class="campo">
+      <label for="o-estudio">¿Qué estudio le gustaría hacer más?
+        <span class="pista">Ese lo destacamos. Hoy pusimos la valoración del hígado.</span></label>
+      <input type="text" id="o-estudio" placeholder="Ej: valoración del hígado / ultrasonido de mama">
+    </div>
+    <div class="campo">
+      <label for="o-paciente">¿Quién es su paciente típico?
+        <span class="pista">Edad, si son más mujeres u hombres, de qué zona vienen, si llegan referidos o por su cuenta.</span></label>
+      <textarea id="o-paciente" placeholder="Ej: mujeres de 35 a 60, de San José centro, la mayoría referidas por su ginecólogo."></textarea>
+    </div>
+    <div class="campo">
+      <label for="o-nopone">¿Hay algo que NO quiere que aparezca en la página?</label>
+      <textarea id="o-nopone" placeholder="Ej: no quiero que salga mi celular personal."></textarea>
+    </div>
+    <div class="campo">
+      <label for="o-referencia">¿Alguna página de otra clínica que le guste?
+        <span class="pista">Aunque sea de otro país. Nos dice mucho más rápido qué estilo busca.</span></label>
+      <input type="text" id="o-referencia" placeholder="Pegue el enlace o el nombre">
+    </div>
+    <div class="campo">
+      <label for="o-dominio">¿Tienen dominio propio o correo con su dominio?
+        <span class="pista">Ej: centromedicootoya.com. Si no, le decimos cuánto cuesta y lo gestionamos.</span></label>
+      <input type="text" id="o-dominio" placeholder="Ej: no tenemos / ya compramos centromedicootoya.com">
+    </div>
+    <div class="campo">
+      <label for="o-final">Cualquier otra cosa que debamos saber</label>
+      <textarea id="o-final" placeholder="Lo que sea."></textarea>
+    </div>
+  </section>
+
+  <div class="trampa" aria-hidden="true"><label for="trampa">No llenar</label><input type="text" id="trampa" tabindex="-1" autocomplete="off"></div>
+
+  <div class="barra">
+    <div class="barra-in">
+      <span class="guardado" id="guardado">Se guarda solo mientras escribe</span>
+      <button class="btn btn-sec" id="copiar" type="button">Copiar todo</button>
+      <button class="btn btn-env" id="enviar" type="button">Enviar</button>
+      <p class="aviso" id="aviso" hidden></p>
+    </div>
+  </div>
+  </main>
+
+  <section class="listo" id="listo" hidden>
+    <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></div>
+    <h2>Recibido, muchas gracias</h2>
+    <p>Con esto podemos dejar la página lista. Si algo quedó pendiente o quiere corregir un dato, escríbanos por WhatsApp y lo ajustamos.</p>
+  </section>
+
+  <footer>Centro Médico Otoya · formulario para preparar el sitio web</footer>
+</div>
+
+<script>
+(function(){
+  var d = document, BORRADOR = 'otoya-cuestionario';
+  function $(id){ return d.getElementById(id); }
+
+  /* ---------- texto de una etiqueta, sin las insignias ni la pista ---------- */
+  function textoEtiqueta(lab){
+    if (!lab) return '';
+    var t = '';
+    for (var i = 0; i < lab.childNodes.length; i++){
+      var n = lab.childNodes[i];
+      if (n.nodeType === 3) t += n.textContent;
+    }
+    return t.replace(/\s+/g,' ').trim();
+  }
+
+  /* ---------- campos obligatorios ---------- */
+  function obligatorios(){
+    var lista = [], vistos = {};
+    d.querySelectorAll('[data-req]').forEach(function(el){
+      if (el.type === 'radio'){
+        if (vistos[el.name]) return;
+        vistos[el.name] = 1;
+        lista.push({ tipo:'radio', nombre:el.name, el:el });
+      } else {
+        lista.push({ tipo:'texto', el:el });
+      }
+    });
+    return lista;
+  }
+  var REQ = obligatorios();
+
+  function completos(){
+    var n = 0;
+    REQ.forEach(function(r){
+      if (r.tipo === 'radio'){
+        if (d.querySelector('input[name="' + r.nombre + '"]:checked')) n++;
+      } else if ((r.el.value || '').trim()) n++;
+    });
+    return n;
+  }
+
+  function progreso(){
+    var hechos = completos(), total = REQ.length;
+    $('barra').style.width = (total ? (hechos / total * 100) : 0) + '%';
+    $('prog').textContent = hechos + ' de ' + total + ' obligatorios';
+  }
+
+  /* ---------- armar el texto que se envía ---------- */
+  function resumen(){
+    var out = ['CUESTIONARIO — CENTRO MÉDICO OTOYA', 'Datos para el sitio web', ''];
+    d.querySelectorAll('#formulario section.bloque').forEach(function(sec){
+      var num = sec.querySelector('.num'), h = sec.querySelector('h2');
+      out.push('── ' + (num ? num.textContent + ') ' : '') + (h ? h.textContent.toUpperCase() : ''));
+
+      sec.querySelectorAll(':scope > .campo, :scope > .filas').forEach(function(nodo){
+        if (nodo.classList.contains('filas')){
+          var marcados = [];
+          nodo.querySelectorAll('input:checked').forEach(function(i){ marcados.push(i.value); });
+          out.push(marcados.length ? marcados.map(function(v){ return '   • ' + v; }).join('\n') : '   (nada marcado)');
+        } else {
+          var sub = nodo.querySelector('.filas');
+          var lab = nodo.querySelector(':scope > label');
+          var titulo = textoEtiqueta(lab) || 'Dato';
+          if (sub){
+            var m2 = [];
+            sub.querySelectorAll('input:checked').forEach(function(i){ m2.push(i.value); });
+            out.push('   ' + titulo + ': ' + (m2.length ? m2.join(', ') : '—'));
+          } else {
+            var ctrl = nodo.querySelector('input, textarea');
+            var val = ctrl ? (ctrl.value || '').trim() : '';
+            out.push('   ' + titulo + ': ' + (val || '—'));
+          }
+        }
+      });
+      out.push('');
+    });
+    var faltan = REQ.length - completos();
+    if (faltan > 0) out.push('⚠ Quedaron ' + faltan + ' campo(s) obligatorio(s) sin llenar.');
+    return out.join('\n');
+  }
+
+  /* ---------- borrador en el navegador ---------- */
+  function campos(){ return d.querySelectorAll('#formulario input, #formulario textarea'); }
+  function guardar(){
+    try {
+      var e = {}, c = campos();
+      for (var i = 0; i < c.length; i++){
+        var el = c[i];
+        if (el.id === 'trampa') continue;
+        var k = el.id || (el.name + '|' + el.value);
+        e[k] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+      }
+      localStorage.setItem(BORRADOR, JSON.stringify(e));
+      $('guardado').textContent = 'Guardado en este dispositivo';
+    } catch (x) { $('guardado').textContent = 'No se pudo guardar el borrador'; }
+  }
+  function restaurar(){
+    try {
+      var raw = localStorage.getItem(BORRADOR);
+      if (!raw) return;
+      var e = JSON.parse(raw), c = campos();
+      for (var i = 0; i < c.length; i++){
+        var el = c[i];
+        if (el.id === 'trampa') continue;
+        var k = el.id || (el.name + '|' + el.value);
+        if (!(k in e)) continue;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!e[k];
+        else el.value = e[k];
+      }
+      $('guardado').textContent = 'Retomamos donde iba';
+    } catch (x) {}
+  }
+
+  /* ---------- envío ---------- */
+  var enviado = false, insistio = false;
+
+  function datos(){
+    var o = {};
+    d.querySelectorAll('#formulario input[id], #formulario textarea[id]').forEach(function(el){
+      if (el.id === 'trampa') return;
+      if (el.type === 'checkbox') o[el.id] = el.checked; else o[el.id] = el.value;
+    });
+    d.querySelectorAll('#formulario .filas').forEach(function(g){
+      if (!g.id) return;
+      var m = [];
+      g.querySelectorAll('input:checked').forEach(function(i){ m.push(i.value); });
+      o[g.id] = m;
+    });
+    return o;
+  }
+
+  $('enviar').addEventListener('click', function(){
+    if (enviado) return;
+    var aviso = $('aviso');
+    aviso.hidden = true;
+
+    var faltan = REQ.length - completos();
+    if (faltan > 0 && !insistio){
+      insistio = true;
+      aviso.textContent = 'Faltan ' + faltan + ' campo(s) obligatorio(s). Si no los tiene a mano, toque Enviar otra vez y lo mandamos así — después completamos lo que falte.';
+      aviso.hidden = false;
+      for (var i = 0; i < REQ.length; i++){
+        var r = REQ[i];
+        var vacio = (r.tipo === 'radio')
+          ? !d.querySelector('input[name="' + r.nombre + '"]:checked')
+          : !(r.el.value || '').trim();
+        if (vacio){ r.el.scrollIntoView({ behavior:'smooth', block:'center' }); break; }
+      }
+      return;
+    }
+
+    var btn = $('enviar');
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    fetch('../enviar.php', {
+      method: 'POST',
+      headers: { 'content-type':'application/json' },
+      body: JSON.stringify({
+        formulario: 'otoya-cuestionario',
+        resumen: resumen(),
+        datos: datos(),
+        trampa: ($('trampa').value || '').trim()
+      })
+    })
+    .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
+    .then(function(res){
+      if (!res.ok || !res.j.ok) throw new Error('fallo');
+      enviado = true;
+      try { localStorage.removeItem(BORRADOR); } catch (x) {}
+      $('formulario').hidden = true;
+      $('listo').hidden = false;
+      window.scrollTo(0, 0);
+    })
+    .catch(function(){
+      btn.disabled = false;
+      btn.textContent = 'Enviar';
+      aviso.textContent = 'No se pudo enviar. Revise la conexión y toque Enviar otra vez — lo que escribió quedó guardado. Si sigue fallando, use “Copiar todo” y mándelo por WhatsApp.';
+      aviso.hidden = false;
+    });
+  });
+
+  $('copiar').addEventListener('click', function(){
+    var txt = resumen(), b = $('copiar');
+    function fin(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar todo'; }, 1700); }
+    function sel(){
+      var ta = d.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      d.body.appendChild(ta); ta.select();
+      try { d.execCommand('copy'); fin(); } catch (x) { b.textContent = 'No se pudo copiar'; }
+      d.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fin, sel);
+    else sel();
+  });
+
+  d.addEventListener('input', function(){ guardar(); progreso(); });
+  d.addEventListener('change', function(){ guardar(); progreso(); });
+
+  restaurar();
+  progreso();
+})();
+</script>
+</body>
+</html>
