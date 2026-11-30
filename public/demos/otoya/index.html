@@ -114,7 +114,7 @@ nav a:hover::after{right:0}
 }
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;background:
+.hero{position:relative;overflow:hidden;overflow:clip;background:
   radial-gradient(820px 520px at 80% 4%, #EAF7F5, transparent 64%),
   radial-gradient(680px 440px at 2% 98%, #FDF1EB, transparent 62%),
   var(--paper);
@@ -158,7 +158,7 @@ nav a:hover::after{right:0}
 .trust-i span{font-size:14px;color:var(--ink-soft);display:block;margin-top:3px}
 
 /* ---------- estudio destacado (ahora claro) ---------- */
-.destacado{position:relative;overflow:hidden;border-radius:24px;padding:clamp(30px,4.6vw,54px);margin-bottom:22px;
+.destacado{position:relative;overflow:hidden;overflow:clip;border-radius:24px;padding:clamp(30px,4.6vw,54px);margin-bottom:22px;
   background:linear-gradient(118deg,#F0F9F8 0%,#FFFFFF 58%,#FDF4EE 100%);
   border:1px solid var(--line);box-shadow:var(--sh-m)}
 .destacado::after{content:"";position:absolute;right:-90px;top:50%;translate:0 -50%;width:380px;height:380px;border-radius:50%;
@@ -207,7 +207,7 @@ details.acc .body li{margin-bottom:6px}
 .cred svg{flex:0 0 auto;margin-top:3px;color:var(--teal-text)}
 
 /* ---------- cita (ahora clara) ---------- */
-.cita{position:relative;overflow:hidden;background:
+.cita{position:relative;overflow:hidden;overflow:clip;background:
   radial-gradient(760px 500px at 88% 10%, #EDF8F6, transparent 62%), var(--blush)}
 .cita::before{content:"";position:absolute;left:-180px;bottom:-240px;width:620px;height:620px;border-radius:50%;
   background:repeating-radial-gradient(circle, transparent 0 21px, rgba(9,120,120,.085) 21px 23px);pointer-events:none}
