@@ -213,6 +213,11 @@ details.acc .body li{margin-bottom:6px}
   background:repeating-radial-gradient(circle, transparent 0 21px, rgba(9,120,120,.085) 21px 23px);pointer-events:none}
 .cita .wrap{position:relative;z-index:1}
 .cita-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:start}
+/* sin esto los hijos del grid no pueden encogerse (min-width:auto) y la tira
+   de días estira el formulario fuera de la columna en vez de deslizarse */
+.cita-grid > *{min-width:0}
+.form{min-width:0;max-width:100%}
+.agenda,.dias,.horas{min-width:0;max-width:100%}
 @media (max-width:880px){.cita-grid{grid-template-columns:1fr}}
 .form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--sh-l)}
 .f{margin-bottom:16px}
