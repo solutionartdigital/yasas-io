@@ -414,7 +414,9 @@ a{color:inherit}
   font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
   color:#fff;margin-bottom:14px;font-weight:700;
 }
-.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+/* 24px de alto minimo para tocar con el dedo (WCAG 2.2 AA, 2.5.8) */
+.pie ul a{display:inline-block;padding-block:4px}
 .pie a:not(.btn){color:var(--on-steel-soft);text-decoration:none}
 .pie a:not(.btn):hover{color:var(--amber)}
 .pie .marca-tx b{color:#fff}
