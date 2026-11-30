@@ -239,16 +239,8 @@ details.acc .body li{margin-bottom:6px}
 /* ---------- ubicación ---------- */
 .ubi{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
 @media (max-width:840px){.ubi{grid-template-columns:1fr}}
-.mapa{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-m);background:#F7FBFA;display:flex;align-items:center;justify-content:center}
-.mapa .calles{position:absolute;inset:0;background:
-  linear-gradient(90deg,transparent 0 14%, #DCEBE9 14% 15.4%, transparent 15.4%),
-  linear-gradient(90deg,transparent 0 56%, #DCEBE9 56% 57.2%, transparent 57.2%),
-  linear-gradient(0deg,transparent 0 31%, #DCEBE9 31% 32.3%, transparent 32.3%),
-  linear-gradient(0deg,transparent 0 72%, #DCEBE9 72% 73.3%, transparent 73.3%),
-  repeating-linear-gradient(0deg, transparent 0 34px, #EDF4F3 34px 35px),
-  repeating-linear-gradient(90deg, transparent 0 34px, #EDF4F3 34px 35px)}
-.mapa .ondas{position:absolute;left:50%;top:50%;translate:-50% -50%;width:62%;aspect-ratio:1;border-radius:50%;
-  background:repeating-radial-gradient(circle, transparent 0 15px, rgba(9,120,120,.13) 15px 17px)}
+.mapa{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-m);background:#F7FBFA}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .pin{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 20px;box-shadow:var(--sh-l);text-align:center}
 .pin b{display:block;font-family:var(--display);font-size:15.5px;letter-spacing:-.012em;color:var(--ink)}
 .pin span{font-size:13.5px;color:var(--ink-soft)}
@@ -322,11 +314,34 @@ footer a:hover{color:#6FE0D4;text-decoration:none}
 .demobar b{color:#6FE0D4}
 .demobar a{color:var(--on-navy-soft);text-decoration:underline;text-underline-offset:2px}
 .demobar a:hover{color:#6FE0D4}
+
+/* ---------- selector de día y hora ---------- */
+.agenda{margin-bottom:18px}
+.agenda-t{display:block;font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.dias::-webkit-scrollbar{height:6px}
+.dias::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.dia{flex:0 0 auto;scroll-snap-align:start;min-width:66px;padding:10px 7px;border:1.5px solid var(--line);background:var(--paper);border-radius:13px;cursor:pointer;text-align:center;font:inherit;color:var(--ink);transition:border-color .2s ease,background .2s ease,color .2s ease}
+.dia:hover:not(:disabled){border-color:var(--teal)}
+.dia small{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
+.dia b{display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25}
+.dia .mes{display:block;font-size:10.5px;color:var(--ink-soft)}
+.dia[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.dia[aria-pressed="true"] small,.dia[aria-pressed="true"] .mes{color:#D7EFEC}
+.dia:disabled{opacity:.34;cursor:not-allowed}
+.dia:focus-visible{outline:2.5px solid var(--orange-text);outline-offset:2px}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.hora{padding:11px 6px;border:1.5px solid var(--line);background:var(--paper);border-radius:11px;cursor:pointer;font:inherit;font-size:14.5px;font-weight:500;color:var(--ink);transition:border-color .2s ease,background .2s ease,color .2s ease}
+.hora:hover{border-color:var(--teal);color:var(--teal-text)}
+.hora[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.hora:focus-visible{outline:2.5px solid var(--orange-text);outline-offset:2px}
+.aviso-agenda{font-size:13.5px;color:var(--ink-soft);margin-top:11px;line-height:1.5}
+.elegido{margin-top:12px;font-size:14.8px;color:var(--teal-text);font-weight:600;display:flex;gap:9px;align-items:center}
 </style>
 </head>
 <body>
 
-<div class="demobar">Versión <b>recomendada</b> · muestra para Centro Médico Otoya · <a href="claro/">ver la versión clara</a></div>
+<div class="demobar">Sitio de <b>muestra</b> · contenido de ejemplo para Centro Médico Otoya</div>
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
@@ -622,24 +637,21 @@ footer a:hover{color:#6FE0D4;text-decoration:none}
               <option>No estoy seguro, necesito orientación</option>
             </select>
           </div>
-          <div class="f2">
-            <div class="f">
-              <label for="d">¿Qué día le sirve?</label>
-              <select id="d">
-                <option>Lo antes posible</option>
-                <option>Entre semana, por la mañana</option>
-                <option>Entre semana, por la tarde</option>
-                <option>Sábado</option>
-              </select>
-            </div>
-            <div class="f">
-              <label for="o">¿Tiene orden médica?</label>
-              <select id="o">
-                <option>Sí, la tengo</option>
-                <option>No tengo</option>
-                <option>No sé si la necesito</option>
-              </select>
-            </div>
+          <div class="agenda">
+            <span class="agenda-t">Elegí el día</span>
+            <div class="dias" id="dias" role="group" aria-label="Días disponibles"></div>
+            <span class="agenda-t" style="margin-top:16px">Elegí la hora</span>
+            <div class="horas" id="horas" role="group" aria-label="Horas disponibles"></div>
+            <p class="elegido" id="elegido" hidden></p>
+            <p class="aviso-agenda">Los espacios que ve son los de nuestro horario. Le confirmamos la hora exacta por WhatsApp.</p>
+          </div>
+          <div class="f">
+            <label for="o">¿Tiene orden médica?</label>
+            <select id="o">
+              <option>Sí, la tengo</option>
+              <option>No tengo</option>
+              <option>No sé si la necesito</option>
+            </select>
           </div>
           <div class="f"><label for="m">Algo que debamos saber</label><textarea id="m" placeholder="Síntomas, estudios previos, si viene embarazada, etc."></textarea></div>
           <div class="trampa" aria-hidden="true"><label for="tr">No llenar</label><input id="tr" type="text" tabindex="-1" autocomplete="off"></div>
@@ -665,9 +677,11 @@ footer a:hover{color:#6FE0D4;text-decoration:none}
 <section id="ubicacion">
   <div class="wrap ubi">
     <div class="mapa reveal">
-      <div class="calles" aria-hidden="true"></div>
-      <div class="ondas" aria-hidden="true"></div>
-      <div class="pin"><b>Centro Médico Otoya</b><span>Barrio Otoya, San José</span></div>
+      <iframe
+        title="Mapa de Barrio Otoya, San José"
+        src="https://maps.google.com/maps?q=Barrio%20Otoya%2C%20San%20Jos%C3%A9%2C%20Costa%20Rica&z=16&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
     <div class="reveal">
       <p class="eyebrow">Cómo llegar</p>
@@ -788,33 +802,126 @@ footer a:hover{color:#6FE0D4;text-decoration:none}
     }
   });
 
-  /* formulario de cita */
-  var f = d.getElementById('form-cita');
+  /* ---------- selector de dia y hora ---------- */
+  var DIAS  = ['dom','lun','mar','mié','jue','vie','sáb'];
+  var MESES = ['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
+  /* horario real de la clinica. 0 = domingo: cerrado, no aparece */
+  var HORARIO = { 1:[8,17], 2:[8,17], 3:[8,17], 4:[8,17], 5:[8,17], 6:[8,12] };
+  var DURACION = 30;
+
+  var diaElegido = null, horaElegida = null;
+  var contDias  = d.getElementById('dias');
+  var contHoras = d.getElementById('horas');
+  var elegido   = d.getElementById('elegido');
+
+  function dos(n){ return (n < 10 ? '0' : '') + n; }
+
+  function horasDe(boton){
+    var rango = HORARIO[+boton.dataset.dow];
+    if (!rango) return [];
+    var lista = [], ahora = new Date();
+    var minAhora = ahora.getHours() * 60 + ahora.getMinutes();
+    for (var m = rango[0] * 60; m + DURACION <= rango[1] * 60; m += DURACION){
+      /* si es hoy, se deja una hora de margen para poder confirmar */
+      if (boton.dataset.hoy === '1' && m <= minAhora + 60) continue;
+      lista.push(dos(Math.floor(m / 60)) + ':' + dos(m % 60));
+    }
+    return lista;
+  }
+
+  function pintarElegido(){
+    if (diaElegido && horaElegida){
+      elegido.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg>' +
+        diaElegido.dataset.txt + ' a las ' + horaElegida;
+      elegido.hidden = false;
+    } else {
+      elegido.hidden = true;
+    }
+  }
+
+  function elegirDia(boton){
+    diaElegido = boton; horaElegida = null;
+    [].forEach.call(contDias.children, function(x){ x.setAttribute('aria-pressed', x === boton ? 'true' : 'false'); });
+    contHoras.innerHTML = '';
+    var lista = horasDe(boton);
+    if (!lista.length){
+      contHoras.innerHTML = '<p class="aviso-agenda" style="margin:0">Ya no quedan espacios ese día. Elegí otro.</p>';
+    } else {
+      lista.forEach(function(h){
+        var hb = d.createElement('button');
+        hb.type = 'button'; hb.className = 'hora'; hb.textContent = h;
+        hb.setAttribute('aria-pressed','false');
+        hb.addEventListener('click', function(){
+          horaElegida = h;
+          [].forEach.call(contHoras.children, function(x){ x.setAttribute('aria-pressed', x === hb ? 'true' : 'false'); });
+          pintarElegido();
+        });
+        contHoras.appendChild(hb);
+      });
+    }
+    pintarElegido();
+  }
+
+  (function construirDias(){
+    var hoy = new Date(); hoy.setHours(0,0,0,0);
+    var primero = null;
+    for (var i = 0; i < 21; i++){
+      var fecha = new Date(hoy.getTime());
+      fecha.setDate(hoy.getDate() + i);
+      var abre = HORARIO[fecha.getDay()];
+      var b = d.createElement('button');
+      b.type = 'button';
+      b.className = 'dia';
+      b.setAttribute('aria-pressed','false');
+      b.disabled = !abre;
+      b.innerHTML = '<small>' + DIAS[fecha.getDay()] + '</small><b>' + fecha.getDate() + '</b><span class="mes">' + MESES[fecha.getMonth()] + '</span>';
+      b.dataset.dow = fecha.getDay();
+      b.dataset.hoy = (i === 0) ? '1' : '0';
+      b.dataset.txt = DIAS[fecha.getDay()] + ' ' + fecha.getDate() + ' ' + MESES[fecha.getMonth()];
+      b.dataset.iso = fecha.getFullYear() + '-' + dos(fecha.getMonth() + 1) + '-' + dos(fecha.getDate());
+      b.addEventListener('click', (function(boton){ return function(){ elegirDia(boton); }; })(b));
+      contDias.appendChild(b);
+      if (!primero && abre && horasDe(b).length) primero = b;
+    }
+    if (primero) elegirDia(primero);
+  })();
+
+  /* ---------- envio ---------- */
+  var f   = d.getElementById('form-cita');
   var msg = d.getElementById('msg');
   var btn = d.getElementById('enviar');
   function v(id){ return (d.getElementById(id).value || '').trim(); }
+
+  function fallar(texto, foco){
+    msg.textContent = texto;
+    msg.className = 'formmsg err';
+    msg.hidden = false;
+    if (foco) foco.focus();
+  }
 
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
     msg.hidden = true;
 
     if (!v('n') || !v('t')) {
-      msg.textContent = 'Necesitamos su nombre y un teléfono para poder confirmarle la cita.';
-      msg.className = 'formmsg err';
-      msg.hidden = false;
-      d.getElementById(v('n') ? 't' : 'n').focus();
-      return;
+      return fallar('Necesitamos su nombre y un teléfono para poder confirmarle la cita.',
+                    d.getElementById(v('n') ? 't' : 'n'));
+    }
+    if (!diaElegido || !horaElegida) {
+      fallar('Elija un día y una hora para su cita.');
+      return contDias.scrollIntoView({ behavior:'smooth', block:'center' });
     }
 
     var datos = {
       nombre: v('n'), telefono: v('t'), estudio: v('e'),
-      preferencia: v('d'), orden_medica: v('o'), notas: v('m')
+      fecha: diaElegido.dataset.iso, dia: diaElegido.dataset.txt, hora: horaElegida,
+      orden_medica: v('o'), notas: v('m')
     };
     var resumen = 'SOLICITUD DE CITA — CENTRO MÉDICO OTOYA\n\n'
       + 'Nombre: ' + datos.nombre + '\n'
       + 'Teléfono: ' + datos.telefono + '\n'
       + 'Estudio: ' + datos.estudio + '\n'
-      + 'Prefiere: ' + datos.preferencia + '\n'
+      + 'Cita pedida: ' + datos.dia + ' a las ' + datos.hora + '  (' + datos.fecha + ')\n'
       + 'Orden médica: ' + datos.orden_medica + '\n'
       + 'Notas: ' + (datos.notas || '—');
 
@@ -833,15 +940,13 @@ footer a:hover{color:#6FE0D4;text-decoration:none}
         '<div class="form listo">' +
         '<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></div>' +
         '<h3>Solicitud recibida</h3>' +
-        '<p>Le escribimos por WhatsApp para confirmarle día y hora, y le enviamos la preparación de su estudio.</p>' +
+        '<p>Le apartamos el espacio del <strong>' + datos.dia + ' a las ' + datos.hora + '</strong>. Le escribimos por WhatsApp para confirmarlo y enviarle la preparación de su estudio.</p>' +
         '</div>';
     })
     .catch(function(){
       btn.disabled = false;
       btn.textContent = 'Solicitar cita';
-      msg.textContent = 'No se pudo enviar. Intente de nuevo o escríbanos al 8403-0777 por WhatsApp.';
-      msg.className = 'formmsg err';
-      msg.hidden = false;
+      fallar('No se pudo enviar. Intente de nuevo o escríbanos al 8403-0777 por WhatsApp.');
     });
   });
 })();
