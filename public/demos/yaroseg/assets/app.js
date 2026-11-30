@@ -131,17 +131,25 @@
     var boton = form.querySelector('button[type="submit"]');
     if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }
 
-    var cuerpo = new FormData();
-    cuerpo.append('formulario', 'yaroseg-servicios');
-    cuerpo.append('resumen', resumen());
+    // enviar.php lee el cuerpo crudo con php://input y espera
+    // { formulario, resumen, datos, trampa }. No acepta FormData.
+    var datos = {};
     var campos = form.querySelectorAll('[data-etiqueta]');
     for (var i = 0; i < campos.length; i++) {
-      cuerpo.append(campos[i].name, campos[i].value || '');
+      datos[campos[i].name] = String(campos[i].value || '').trim();
     }
-    var trampa = form.querySelector('[name="sitio_web"]');
-    if (trampa) { cuerpo.append('sitio_web', trampa.value || ''); }
+    var trampa = form.querySelector('#trampa');
 
-    fetch(destino, { method: 'POST', body: cuerpo })
+    fetch(destino, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        formulario: 'yaroseg-servicios',
+        resumen: resumen(),
+        datos: datos,
+        trampa: trampa ? String(trampa.value || '').trim() : ''
+      })
+    })
       .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
       .then(function (res) {
         if (res && res.ok) { gracias(); return; }
