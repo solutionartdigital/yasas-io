@@ -15,7 +15,7 @@
   --verde-tx:#00703F;      /* texto pequeño sobre blanco — 6.2:1 */
   --verde-btn:#007844;     /* botón con texto blanco — 5.6:1 */
   --verde-btn-h:#006036;
-  --verde-sobre-oscuro:#46C25C;  /* sobre la banda azul — 6.3:1 */
+  --verde-sobre-oscuro:#63D178;  /* sobre la banda azul — 7.5:1, y 4.7:1 dentro del sello */
   --rojo-tx:#B01335;
 
   --ink:#242A36;
@@ -244,7 +244,7 @@ a{color:inherit}
 .hero .cifras{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.17)}
 .hero .cifras div{background:rgba(255,255,255,.045)}
 .hero .cifras b{color:#fff}
-.hero .cifras span{color:var(--on-steel-soft)}
+.hero .cifras span{color:#dbe2ea}  /* dos velos blancos apilados: hace falta mas claro */
 @media (max-width:720px){
   .cifras{grid-template-columns:repeat(2,1fr)}
 }
