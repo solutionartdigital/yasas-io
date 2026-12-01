@@ -545,6 +545,9 @@ footer{color:var(--ink-soft);font-size:13px;text-align:center;padding-block:24px
 <script>
 (function(){
   var d = document, BORRADOR = 'otoya-cuestionario';
+  // Lo ya enviado queda aparte: al reabrir el enlace ve sus respuestas y
+  // solo cambia lo que haga falta, en vez de empezar de cero.
+  var ENVIADO = 'otoya-cuestionario-enviado';
   function $(id){ return d.getElementById(id); }
 
   /* ---------- texto de una etiqueta, sin las insignias ni la pista ---------- */
@@ -642,6 +645,7 @@ footer{color:var(--ink-soft);font-size:13px;text-align:center;padding-block:24px
   function restaurar(){
     try {
       var raw = localStorage.getItem(BORRADOR);
+      if (!raw) raw = localStorage.getItem(ENVIADO);
       if (!raw) return;
       var e = JSON.parse(raw), c = campos();
       for (var i = 0; i < c.length; i++){
@@ -712,7 +716,11 @@ footer{color:var(--ink-soft);font-size:13px;text-align:center;padding-block:24px
     .then(function(res){
       if (!res.ok || !res.j.ok) throw new Error('fallo');
       enviado = true;
-      try { localStorage.removeItem(BORRADOR); } catch (x) {}
+      try {
+        var hecho = localStorage.getItem(BORRADOR);
+        if (hecho) localStorage.setItem(ENVIADO, hecho);
+        localStorage.removeItem(BORRADOR);
+      } catch (x) {}
       $('formulario').hidden = true;
       $('listo').hidden = false;
       window.scrollTo(0, 0);
@@ -742,6 +750,19 @@ footer{color:var(--ink-soft);font-size:13px;text-align:center;padding-block:24px
   d.addEventListener('input', function(){ guardar(); progreso(); });
   d.addEventListener('change', function(){ guardar(); progreso(); });
 
+  // Safari en el iPhone puede devolver la pestaña tal como quedó —con la
+  // pantalla de "recibido"— y entonces parece que ya no se puede volver a
+  // llenar. Al cargar y al volver con la flecha de atrás, siempre el formulario.
+  function al_formulario(){
+    enviado = false;
+    var b = $('enviar');
+    if (b) { b.disabled = false; b.textContent = 'Enviar'; }
+    $('listo').hidden = true;
+    $('formulario').hidden = false;
+  }
+  window.addEventListener('pageshow', function(e){ if (e.persisted) al_formulario(); });
+
+  al_formulario();
   restaurar();
   progreso();
 })();

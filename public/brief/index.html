@@ -80,6 +80,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(25px,6vw,33px);lin
 .btn-ghost:hover{border-color:var(--green);color:var(--green)}
 .btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .barmsg{flex:1 1 100%;font-size:13px;color:var(--red);margin:0}
+.reaviso{background:var(--green-soft);border:1px solid #BCE0C8;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--green-deep);margin:0 0 18px}
 .ok{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 20px;text-align:center;margin-top:40px}
 .ok .tick{width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
 .ok h2{font-family:var(--display);font-size:23px;margin:0 0 8px}
@@ -96,6 +97,9 @@ footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
 
 <main id="formulario">
   <h1>Servicios a domicilio — Costa Rica</h1>
+  <p class="reaviso" id="reaviso" hidden>Esto es lo que mandaste la vez pasada.
+  Cambiá o agregá lo que querrás y tocá <b>Enviar</b> otra vez: me llega como
+  respuesta nueva, no se borra nada.</p>
   <p class="sub">Primo, marcá lo que sí van a ofrecer y llená los datos de abajo. <b>Ya dejé marcado lo que mencionaste en tu audio</b> — solo confirmá o desmarcá. Al final tocás el botón verde y me llega directo.</p>
 
   <section class="block">
@@ -212,10 +216,10 @@ footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
 <section class="ok" id="listo" hidden>
   <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-10"/></svg></div>
   <h2>Listo, ya me llegó</h2>
-  <p>Gracias primo. Con esto armo la página de servicios a domicilio. Si se te olvidó algo, escribime por WhatsApp y lo agrego.</p>
+  <p>Gracias primo. Con esto armo la página de servicios a domicilio. Si se te olvidó algo, tocá el botón de abajo y lo mandás otra vez — podés hacerlo las veces que querrás.</p>
   <div class="acciones">
     <a class="btn btn-send" id="ping" href="#" target="_blank" rel="noopener">Avisarle por WhatsApp</a>
-    <button class="btn btn-ghost" id="otra" type="button">Enviar otra respuesta</button>
+    <button class="btn btn-ghost" id="otra" type="button">Agregar o corregir algo</button>
   </div>
 </section>
 
@@ -224,6 +228,9 @@ footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
 <script>
 (function(){
   var BORRADOR = 'yaroseg-mecanica-borrador';
+  // Lo que ya mandó queda guardado aparte: si vuelve a abrir el enlace,
+  // ve sus respuestas de la vez pasada y solo cambia lo que haga falta.
+  var ENVIADO  = 'yaroseg-mecanica-enviado';
   var WA_JENNI = '';   // si se pone el número aquí, el botón de aviso abre el chat directo
   var enviado = false, avisado = false;
 
@@ -317,8 +324,10 @@ footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
   }
   function restaurar(){
     try {
-      var raw = localStorage.getItem(BORRADOR);
+      var raw = localStorage.getItem(BORRADOR), devuelto = false;
+      if (!raw) { raw = localStorage.getItem(ENVIADO); devuelto = !!raw; }
       if (!raw) return;
+      if (devuelto) $('reaviso').hidden = false;
       var e = JSON.parse(raw), c = campos();
       for (var i=0;i<c.length;i++){
         var el = c[i];
@@ -331,6 +340,24 @@ footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
     } catch (x) {}
   }
   function borrar(){ try { localStorage.removeItem(BORRADOR); } catch (x) {} }
+
+  function guardar_enviado(){
+    try {
+      var raw = localStorage.getItem(BORRADOR);
+      if (raw) localStorage.setItem(ENVIADO, raw);
+    } catch (x) {}
+  }
+
+  // Deja siempre la pantalla del formulario. Safari en el iPhone puede
+  // devolver la pestaña tal como quedó —con la pantalla de "ya me llegó"—
+  // y entonces parece que el formulario ya no se puede volver a llenar.
+  function al_formulario(){
+    enviado = false; insistio = false;
+    var b = $('send');
+    b.disabled = false; b.textContent = 'Enviar a Jenni';
+    $('listo').hidden = true;
+    $('formulario').hidden = false;
+  }
 
   /* ---- envío ---- */
   var insistio = false;
@@ -377,6 +404,7 @@ footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
     .then(function(res){
       if (!res.ok || !res.j.ok) throw new Error(res.j.error || 'error');
       enviado = true;
+      guardar_enviado();
       borrar();
       var texto = 'Hola Jenni, ya llené el formulario de la página de servicios a domicilio ✅';
       $('ping').href = 'https://wa.me/' + WA_JENNI + '?text=' + encodeURIComponent(texto);
@@ -396,13 +424,16 @@ footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
   document.addEventListener('change', refresh);
   $('send').addEventListener('click', enviar);
   $('otra').addEventListener('click', function(){
-    enviado = false; insistio = false;
-    $('send').disabled = false;
-    $('send').textContent = 'Enviar a Jenni';
-    $('listo').hidden = true;
-    $('formulario').hidden = false;
+    al_formulario();
+    restaurar();
+    refresh();
+    $('reaviso').hidden = false;
     window.scrollTo(0, 0);
   });
+
+  // Volver con la flecha de atrás o reabrir la pestaña: formulario, no la
+  // pantalla de recibido.
+  window.addEventListener('pageshow', function(e){ if (e.persisted) al_formulario(); });
 
   $('copy').addEventListener('click', function(){
     var txt = resumen(datos()), b = $('copy'), old = 'Copiar';
@@ -416,6 +447,7 @@ footer{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
     else seleccionar();
   });
 
+  al_formulario();
   restaurar();
   refresh();
 })();

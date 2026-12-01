@@ -16,3 +16,11 @@ Options -Indexes
     Deny from all
   </IfModule>
 </Files>
+
+# El formulario no se guarda en caché: si lo cambiamos, quien ya lo abrió
+# ve la versión nueva, y la pestaña no revive con la pantalla de "recibido".
+<FilesMatch "\.html$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-store, must-revalidate"
+  </IfModule>
+</FilesMatch>

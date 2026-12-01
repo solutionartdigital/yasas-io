@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="104" viewBox="0 0 420 104" fill="none" role="img" aria-label="Yaroseg Services">
-  <title>Yaroseg Services</title>
-  <g transform="translate(8 20) scale(2)">
-    <polygon points="30,16 23,28.12 9,28.12 2,16 9,3.88 23,3.88" stroke="#1a2633" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M10.5 10 16 16.5M21.5 10 16 16.5M16 16.5V23" stroke="#f2a93b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <text x="92" y="54" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8" fill="#1a2633">YAROSEG</text>
-  <text x="94" y="78" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="6.5" fill="#4a5663">SERVICES</text>
-</svg>
