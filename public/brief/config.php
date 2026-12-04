@@ -26,6 +26,15 @@ $ajustes = array(
   'correo_aviso' => '',
   'remitente'    => 'formularios@yasas.io',
 
+  // Desde que paginas se acepta un envio. El formulario de cotizacion de
+  // Yaroseg vive en otro dominio, asi que el navegador manda la peticion
+  // como "de otro origen" y hay que decir que si, uno por uno. Nunca "*".
+  'origenes' => array(
+    'https://yasas.io',
+    'https://www.yasas.io',
+    'https://servicios.yaroseg.com',
+  ),
+
   // Formularios aceptados. Si no esta en esta lista, se rechaza.
   'formularios' => array(
     'yaroseg-mecanica' => 'Yaroseg - Servicios a domicilio (CR)',

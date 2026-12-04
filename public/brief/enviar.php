@@ -39,11 +39,41 @@ function recortar($texto, $largo) {
     return substr($texto, 0, $largo);
 }
 
+$cfg = require __DIR__ . '/config.php';
+
+// ---- permiso de otro origen ----
+// El formulario de Yaroseg se sirve desde su propio dominio. El navegador
+// solo deja que llegue aqui si respondemos que ese origen esta permitido.
+// Se comprueba contra la lista de config.php: nunca '*', y sin credenciales.
+$origen = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
+$permitidos = isset($cfg['origenes']) && is_array($cfg['origenes']) ? $cfg['origenes'] : array();
+$origen_ok = $origen !== '' && in_array($origen, $permitidos, true);
+if ($origen_ok) {
+    header('Access-Control-Allow-Origin: ' . $origen);
+    header('Vary: Origin');
+}
+
+// El navegador pregunta antes de mandar (preflight), porque el cuerpo va en JSON.
+if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    if ($origen_ok) {
+        header('Access-Control-Allow-Methods: POST, OPTIONS');
+        header('Access-Control-Allow-Headers: content-type');
+        header('Access-Control-Max-Age: 86400');
+        http_response_code(204);
+    } else {
+        http_response_code(403);
+    }
+    exit;
+}
+
 if (!isset($_SERVER['REQUEST_METHOD']) || $_SERVER['REQUEST_METHOD'] !== 'POST') {
     salir(array('ok' => false, 'error' => 'metodo-no-permitido'), 405);
 }
 
-$cfg = require __DIR__ . '/config.php';
+// Un envio con cabecera Origin que no esta en la lista no se guarda.
+if ($origen !== '' && !$origen_ok) {
+    salir(array('ok' => false, 'error' => 'origen-no-permitido'), 403);
+}
 
 $MAXIMO = 32768;
 $crudo = file_get_contents('php://input');

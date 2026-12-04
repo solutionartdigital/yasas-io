@@ -13,19 +13,6 @@
     try { return sessionStorage.getItem(clave); } catch (e) { return null; }
   }
 
-  /* ------------------------------------------------ aviso de muestra */
-  var aviso = d.querySelector('.aviso-demo');
-  if (aviso) {
-    if (leido('yaroseg-aviso') === 'no') { aviso.hidden = true; }
-    var cerrarAviso = aviso.querySelector('button');
-    if (cerrarAviso) {
-      cerrarAviso.addEventListener('click', function () {
-        aviso.hidden = true;
-        guardar('yaroseg-aviso', 'no');
-      });
-    }
-  }
-
   /* ------------------------------------------------ menú móvil */
   var btnMenu = d.querySelector('.menu-btn');
   var nav = d.querySelector('.nav');

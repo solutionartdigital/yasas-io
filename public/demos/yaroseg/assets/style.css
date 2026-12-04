@@ -98,21 +98,6 @@ a{color:inherit}
 
 .cab{max-width:62ch;margin-bottom:clamp(32px,4vw,48px)}
 
-/* ---------------------------------------------------------------- avisos */
-.aviso-demo{
-  background:var(--steel);color:var(--on-steel-soft);
-  font-size:.82rem;line-height:1.45;
-  padding:9px max(20px,env(safe-area-inset-left,0px));
-  display:flex;gap:12px;align-items:center;justify-content:center;
-  text-align:center;flex-wrap:wrap;
-}
-.aviso-demo b{color:var(--verde-sobre-oscuro);font-weight:700}
-.aviso-demo button{
-  background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit;
-  font:inherit;font-size:.78rem;border-radius:99px;padding:2px 11px;cursor:pointer;
-}
-.aviso-demo button:hover{border-color:var(--verde-sobre-oscuro);color:var(--verde-sobre-oscuro)}
-
 /* ---------------------------------------------------------------- cabecera */
 .head{
   position:sticky;top:0;z-index:50;
